@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="56" viewBox="0 0 276 56" role="img" aria-label="Duolingo: Cassian422">
+<style>
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="275" height="55" rx="4" fill="#121212" stroke="#333"/>
+<path fill="orange" d="M26 30h4v4h-4z"/>
+<path fill="white" d="M18 22h4v4h-4zM34 22h4v4h-4zM18 26h8v4h-8zM30 26h8v4h-8z"/>
+<path fill="limegreen" d="M14 14h4v4h-4zM38 14h4v4h-4zM14 18h28v4h-28zM14 22h4v4h-4zM26 22h4v4h-4zM38 22h4v4h-4zM14 26h4v4h-4zM26 26h4v4h-4zM38 26h4v4h-4zM14 30h12v4h-12zM30 30h12v4h-12zM14 34h28v4h-28zM18 38h20v4h-20z"/>
+<path fill="#121212" d="M22 22h4v4h-4zM30 22h4v4h-4z"/>
+<text font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif"><tspan x="54" y="25" fill="#f2f2f2" font-size="15" font-weight="600">Duolingo</tspan><tspan x="54" y="42" fill="#a8a8a8" font-size="13">Cassian422</tspan></text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="56" viewBox="0 0 276 56" role="img" aria-label="YouTube: @cassian42">
+<style>
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="275" height="55" rx="4" fill="#121212" stroke="#333"/>
+<path fill="red" d="M18 18h20v4h-20zM14 22h28v4h-28zM14 26h28v4h-28zM14 30h28v4h-28zM18 34h20v4h-20z"/>
+<path fill="white" d="M25 23h2v2h-2zM25 25h4v2h-4zM25 27h6v2h-6zM25 29h4v2h-4zM25 31h2v2h-2z"/>
+<text font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif"><tspan x="54" y="25" fill="#f2f2f2" font-size="15" font-weight="600">YouTube</tspan><tspan x="54" y="42" fill="#a8a8a8" font-size="13">@cassian42</tspan></text>
+</svg>

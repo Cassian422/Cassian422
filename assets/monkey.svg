@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" role="img" aria-label="My Gorilla Tag mods: The mods I play with ">
+<style>
+.e{animation:e 4s step-end infinite}@keyframes e{0%{opacity:1}60%{opacity:0}64%{opacity:1}70%{opacity:0}74%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="399" height="119" rx="4" fill="#121212" stroke="#333"/>
+<text x="112" y="46" fill="#f2f2f2" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" font-weight="600">My Gorilla Tag mods</text>
+<text fill="#a8a8a8" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="14"><tspan x="112" y="72">The mods I play with</tspan><tspan x="112" y="92"></tspan></text>
+<path fill="#121212" d="M42 73h27v9h-27z"/>
+<path fill="saddlebrown" d="M33 28h45v9h-45zM33 37h45v9h-45zM33 46h9v9h-9zM51 46h9v9h-9zM69 46h9v9h-9zM33 55h9v9h-9zM69 55h9v9h-9zM33 64h9v9h-9zM69 64h9v9h-9z"/>
+<path fill="burlywood" d="M24 46h9v9h-9zM42 46h9v9h-9zM60 46h9v9h-9zM78 46h9v9h-9zM24 55h9v9h-9zM42 55h27v9h-27zM78 55h9v9h-9zM42 64h27v9h-27zM33 73h9v9h-9zM69 73h9v9h-9zM42 82h27v9h-27z"/>
+<path class="e" fill="#121212" d="M42 55h9v9h-9zM60 55h9v9h-9z"/>
+</svg>

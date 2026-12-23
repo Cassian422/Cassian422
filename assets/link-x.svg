@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="56" viewBox="0 0 276 56" role="img" aria-label="X: @Cassian42">
+<style>
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="275" height="55" rx="4" fill="#121212" stroke="#333"/>
+<path fill="#f2f2f2" d="M14 14h4v4h-4zM38 14h4v4h-4zM18 18h4v4h-4zM34 18h4v4h-4zM22 22h4v4h-4zM30 22h4v4h-4zM26 26h4v4h-4zM22 30h4v4h-4zM30 30h4v4h-4zM18 34h4v4h-4zM34 34h4v4h-4zM14 38h4v4h-4zM38 38h4v4h-4z"/>
+<text font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif"><tspan x="54" y="25" fill="#f2f2f2" font-size="15" font-weight="600">X</tspan><tspan x="54" y="42" fill="#a8a8a8" font-size="13">@Cassian42</tspan></text>
+</svg>
