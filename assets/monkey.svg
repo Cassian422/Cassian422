@@ -1,13 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" role="img" aria-label="My old Gorilla Tag mods: The mods I used to play with ">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" role="img" aria-label="My-Old-Gorilla-tag-s-MOD: The mods I used to play with ">
 <style>
-.e{animation:e 4s step-end infinite}@keyframes e{0%{opacity:1}60%{opacity:0}64%{opacity:1}70%{opacity:0}74%{opacity:1}}
+path{shape-rendering:crispEdges}.e{animation:e 4s step-end infinite}@keyframes e{0%{opacity:1}60%{opacity:0}64%{opacity:1}70%{opacity:0}74%{opacity:1}}
+.h0{animation:h0 8s step-end infinite}@keyframes h0{0%{opacity:0}8%{opacity:1}94%{opacity:0}}
+.h1{animation:h1 8s step-end infinite}@keyframes h1{0%{opacity:0}13%{opacity:1}94%{opacity:0}}
+.h2{animation:h2 8s step-end infinite}@keyframes h2{0%{opacity:0}18%{opacity:1}94%{opacity:0}}
+.h3{animation:h3 8s step-end infinite}@keyframes h3{0%{opacity:0}23%{opacity:1}94%{opacity:0}}
+.h4{animation:h4 8s step-end infinite}@keyframes h4{0%{opacity:0}28%{opacity:1}94%{opacity:0}}
+.h5{animation:h5 8s step-end infinite}@keyframes h5{0%{opacity:0}33%{opacity:1}94%{opacity:0}}
+.h6{animation:h6 8s step-end infinite}@keyframes h6{0%{opacity:0}38%{opacity:1}94%{opacity:0}}
+.h7{animation:h7 8s step-end infinite}@keyframes h7{0%{opacity:0}43%{opacity:1}94%{opacity:0}}
+.h8{animation:h8 8s step-end infinite}@keyframes h8{0%{opacity:0}48%{opacity:1}94%{opacity:0}}
+.h9{animation:h9 8s step-end infinite}@keyframes h9{0%{opacity:0}53%{opacity:1}94%{opacity:0}}
+.h10{animation:h10 8s step-end infinite}@keyframes h10{0%{opacity:0}58%{opacity:1}94%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <rect x=".5" y=".5" width="399" height="119" rx="4" fill="#121212" stroke="#333"/>
-<text x="112" y="46" fill="#f2f2f2" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" font-weight="600">My old Gorilla Tag mods</text>
+<text x="112" y="46" fill="#f2f2f2" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" font-weight="600">My-Old-Gorilla-tag-s-MOD</text>
 <text fill="#a8a8a8" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="14"><tspan x="112" y="72">The mods I used to play with</tspan><tspan x="112" y="92"></tspan></text>
-<path fill="#121212" d="M42 73h27v9h-27z"/>
-<path fill="saddlebrown" d="M33 28h45v9h-45zM33 37h45v9h-45zM33 46h9v9h-9zM51 46h9v9h-9zM69 46h9v9h-9zM33 55h9v9h-9zM69 55h9v9h-9zM33 64h9v9h-9zM69 64h9v9h-9z"/>
-<path fill="burlywood" d="M24 46h9v9h-9zM42 46h9v9h-9zM60 46h9v9h-9zM78 46h9v9h-9zM24 55h9v9h-9zM42 55h27v9h-27zM78 55h9v9h-9zM42 64h27v9h-27zM33 73h9v9h-9zM69 73h9v9h-9zM42 82h27v9h-27z"/>
-<path class="e" fill="#121212" d="M42 55h9v9h-9zM60 55h9v9h-9z"/>
+<path fill="#121212" d="M48 45h5v5h-5zM58 45h5v5h-5zM43 55h25v5h-25z"/>
+<path fill="saddlebrown" d="M38 15h35v5h-35zM33 20h45v5h-45zM33 25h5v5h-5zM53 25h5v5h-5zM73 25h5v5h-5zM33 30h5v5h-5zM73 30h5v5h-5zM33 35h5v5h-5zM73 35h5v5h-5zM33 40h5v5h-5zM73 40h5v5h-5z"/>
+<path fill="burlywood" d="M38 25h15v5h-15zM58 25h15v5h-15zM23 30h10v5h-10zM38 30h35v5h-35zM78 30h10v5h-10zM23 35h10v5h-10zM38 35h35v5h-35zM78 35h10v5h-10zM38 40h35v5h-35zM33 45h15v5h-15zM53 45h5v5h-5zM63 45h15v5h-15zM33 50h45v5h-45zM33 55h10v5h-10zM68 55h10v5h-10zM38 60h35v5h-35z"/>
+<path class="e" fill="#121212" d="M43 35h5v5h-5zM63 35h5v5h-5z"/><g class="h0">
+<path fill="darkgray" d=""/>
+<path fill="gainsboro" d="M33 50h5v5h-5zM73 50h5v5h-5z"/></g><g class="h1">
+<path fill="darkgray" d="M38 55h5v5h-5zM68 55h5v5h-5z"/>
+<path fill="gainsboro" d="M33 55h5v5h-5zM73 55h5v5h-5z"/></g><g class="h2">
+<path fill="darkgray" d="M48 60h5v5h-5zM68 60h5v5h-5z"/>
+<path fill="gainsboro" d="M38 60h10v5h-10zM53 60h15v5h-15z"/></g><g class="h3">
+<path fill="darkgray" d="M38 65h5v5h-5zM58 65h5v5h-5z"/>
+<path fill="gainsboro" d="M43 65h15v5h-15zM63 65h10v5h-10z"/></g><g class="h4">
+<path fill="darkgray" d="M48 70h5v5h-5z"/>
+<path fill="gainsboro" d="M38 70h10v5h-10zM53 70h20v5h-20z"/></g><g class="h5">
+<path fill="darkgray" d="M58 75h5v5h-5z"/>
+<path fill="gainsboro" d="M43 75h15v5h-15zM63 75h5v5h-5z"/></g><g class="h6">
+<path fill="darkgray" d="M43 80h5v5h-5z"/>
+<path fill="gainsboro" d="M48 80h20v5h-20z"/></g><g class="h7">
+<path fill="darkgray" d="M53 85h5v5h-5z"/>
+<path fill="gainsboro" d="M43 85h10v5h-10zM58 85h5v5h-5z"/></g><g class="h8">
+<path fill="darkgray" d=""/>
+<path fill="gainsboro" d="M48 90h15v5h-15z"/></g><g class="h9">
+<path fill="darkgray" d="M48 95h5v5h-5z"/>
+<path fill="gainsboro" d="M53 95h5v5h-5z"/></g><g class="h10">
+<path fill="darkgray" d=""/>
+<path fill="gainsboro" d="M53 100h5v5h-5z"/></g>
 </svg>
