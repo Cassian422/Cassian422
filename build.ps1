@@ -151,4 +151,6 @@ for ($c = 0; $c -lt 4; $c++) {
 $body += '</g>'
 Save-Svg 'count.svg' 400 120 'reply-token-count: how many tokens Claude wrote, on the line that closes each reply' $css $body
 
+. (Join-Path $PSScriptRoot 'cards.ps1')
+
 Get-ChildItem $out | Select-Object Name, Length

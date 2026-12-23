@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" role="img" aria-label="Fast Launcher: Plays the newest Geometry Dash levels one after another">
+<style>
+.f{fill:limegreen;animation:f 1.2s step-end infinite}.g{animation-delay:-.8s}@keyframes f{0%{fill:limegreen}50%{fill:#3d3d3d}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="399" height="119" rx="4" fill="#121212" stroke="#333"/>
+<text x="112" y="46" fill="#f2f2f2" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" font-weight="600">Fast Launcher</text>
+<text fill="#a8a8a8" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="14"><tspan x="112" y="72">Plays the newest Geometry Dash</tspan><tspan x="112" y="92">levels one after another</tspan></text>
+<path class="f" d="M24 37h9v9h-9zM24 46h18v9h-18zM24 55h27v9h-27zM24 64h18v9h-18zM24 73h9v9h-9z"/><path class="f g" d="M60 37h9v9h-9zM60 46h18v9h-18zM60 55h27v9h-27zM60 64h18v9h-18zM60 73h9v9h-9z"/>
+</svg>

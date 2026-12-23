@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" role="img" aria-label="Cassian42's Utils: Zoom, free camera and infinite conveyors for Satisfactory">
+<style>
+.belt{animation:belt 1.6s linear infinite}@keyframes belt{to{transform:translateX(36px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="399" height="119" rx="4" fill="#121212" stroke="#333"/>
+<text x="112" y="46" fill="#f2f2f2" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" font-weight="600">Cassian42's Utils</text>
+<text fill="#a8a8a8" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="14"><tspan x="112" y="72">Zoom, free camera and infinite</tspan><tspan x="112" y="92">conveyors for Satisfactory</tspan></text>
+<clipPath id="k"><path d="M24 28h63v63h-63z"/></clipPath><path fill="#3d3d3d" d="M24 64h63v27h-63z"/><g clip-path="url(#k)"><g class="belt"><path fill="orange" d="M-12 46h18v18h-18zM24 46h18v18h-18zM60 46h18v18h-18zM96 46h18v18h-18z"/><path fill="#121212" d="M-12 73h18v9h-18zM24 73h18v9h-18zM60 73h18v9h-18zM96 73h18v9h-18z"/></g></g>
+</svg>

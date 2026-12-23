@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" role="img" aria-label="NoTooManyPort: Stops big Minecraft modpacks from being kicked for too many channels">
+<style>
+.u{fill:#3d3d3d;animation:u 5s step-end infinite}.v{fill:mediumseagreen;animation:v 5s step-end infinite}@keyframes u{0%{fill:tomato}40%{fill:#3d3d3d}}@keyframes v{0%{fill:tomato}40%{fill:mediumseagreen}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="399" height="119" rx="4" fill="#121212" stroke="#333"/>
+<text x="112" y="46" fill="#f2f2f2" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" font-weight="600">NoTooManyPort</text>
+<text fill="#a8a8a8" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="14"><tspan x="112" y="72">Stops big Minecraft modpacks from</tspan><tspan x="112" y="92">being kicked for too many channels</tspan></text>
+<path class="u" d="M25 29h7v7h-7zM34 29h7v7h-7zM43 29h7v7h-7zM52 29h7v7h-7zM70 29h7v7h-7zM79 29h7v7h-7zM25 38h7v7h-7zM43 38h7v7h-7zM52 38h7v7h-7zM61 38h7v7h-7zM70 38h7v7h-7zM79 38h7v7h-7zM25 47h7v7h-7zM34 47h7v7h-7zM43 47h7v7h-7zM52 47h7v7h-7zM61 47h7v7h-7zM70 47h7v7h-7zM79 47h7v7h-7zM25 56h7v7h-7zM34 56h7v7h-7zM43 56h7v7h-7zM52 56h7v7h-7zM61 56h7v7h-7zM79 56h7v7h-7zM25 65h7v7h-7zM34 65h7v7h-7zM52 65h7v7h-7zM61 65h7v7h-7zM70 65h7v7h-7zM79 65h7v7h-7zM34 74h7v7h-7zM43 74h7v7h-7zM52 74h7v7h-7zM61 74h7v7h-7zM70 74h7v7h-7zM79 74h7v7h-7zM25 83h7v7h-7zM34 83h7v7h-7zM43 83h7v7h-7zM52 83h7v7h-7zM61 83h7v7h-7zM70 83h7v7h-7z"/><path class="v" d="M61 29h7v7h-7zM34 38h7v7h-7zM70 56h7v7h-7zM43 65h7v7h-7zM25 74h7v7h-7zM79 83h7v7h-7z"/>
+</svg>

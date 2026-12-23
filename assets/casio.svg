@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" role="img" aria-label="Cache-Cache 3D: 3D hide and seek on a Casio calculator, for two over a cable">
+<style>
+.h{animation:h 1.6s steps(4,jump-none) infinite alternate}@keyframes h{from{transform:translateX(0)}to{transform:translateX(21px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="399" height="119" rx="4" fill="#121212" stroke="#333"/>
+<text x="112" y="46" fill="#f2f2f2" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" font-weight="600">Cache-Cache 3D</text>
+<text fill="#a8a8a8" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="14"><tspan x="112" y="72">3D hide and seek on a Casio</tspan><tspan x="112" y="92">calculator, for two over a cable</tspan></text>
+<path fill="#8c8c8c" d="M31 28h49v7h-49zM31 35h7v7h-7zM73 35h7v7h-7zM31 42h7v7h-7zM73 42h7v7h-7zM31 49h7v7h-7zM73 49h7v7h-7zM31 56h49v7h-49zM31 63h7v7h-7zM45 63h7v7h-7zM59 63h7v7h-7zM73 63h7v7h-7zM31 70h49v7h-49zM31 77h7v7h-7zM45 77h7v7h-7zM59 77h7v7h-7zM73 77h7v7h-7zM31 84h49v7h-49z"/>
+<path fill="#121212" d="M38 63h7v7h-7zM52 63h7v7h-7zM66 63h7v7h-7zM38 77h7v7h-7zM52 77h7v7h-7zM66 77h7v7h-7z"/>
+<path fill="#242424" d="M38 35h35v7h-35zM38 42h35v7h-35zM38 49h35v7h-35z"/>
+<g class="h"><path fill="gold" d="M38 42h7v7h-7z"/><path fill="deepskyblue" d="M45 42h7v7h-7z"/></g>
+</svg>

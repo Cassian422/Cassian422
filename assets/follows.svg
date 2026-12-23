@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" role="img" aria-label="SHE FOLLOWS YOU: A horror map for Gorilla Tag, still in the works">
+<style>
+.look{animation:look 6s step-end infinite}.lid{animation:lid 6s step-end infinite}
+@keyframes look{0%{transform:translateX(0)}20%{transform:translateX(-9px)}42%{transform:translateX(9px)}64%{transform:translateX(0)}}
+@keyframes lid{0%{opacity:1}38%{opacity:0}41%{opacity:1}80%{opacity:0}82%{opacity:1}85%{opacity:0}88%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="399" height="119" rx="4" fill="#121212" stroke="#333"/>
+<text x="112" y="46" fill="#f2f2f2" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" font-weight="600">SHE FOLLOWS YOU</text>
+<text fill="#a8a8a8" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="14"><tspan x="112" y="72">A horror map for Gorilla Tag,</tspan><tspan x="112" y="92">still in the works</tspan></text><g class="lid">
+<path fill="#f2f2f2" d="M24 46h27v9h-27zM60 46h27v9h-27zM24 55h27v9h-27zM60 55h27v9h-27zM24 64h27v9h-27zM60 64h27v9h-27z"/>
+<path class="look" fill="tomato" d="M33 55h9v9h-9zM69 55h9v9h-9z"/></g>
+</svg>
