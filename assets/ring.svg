@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" role="img" aria-label="cool-token-usage-ring: your Claude Code limits as a ring in the Windows 11 taskbar">
+<style>
+.p{animation:w 1s step-end infinite}@keyframes w{0%{fill:orange}50%{fill:#121212}}
+.q0{fill:mediumseagreen;animation:r0 8s step-end infinite}@keyframes r0{0%{fill:#3d3d3d}4%{fill:mediumseagreen}39%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
+.q1{fill:mediumseagreen;animation:r1 8s step-end infinite}@keyframes r1{0%{fill:#3d3d3d}9%{fill:mediumseagreen}39%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
+.q2{fill:mediumseagreen;animation:r2 8s step-end infinite}@keyframes r2{0%{fill:#3d3d3d}14%{fill:mediumseagreen}39%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
+.q3{fill:mediumseagreen;animation:r3 8s step-end infinite}@keyframes r3{0%{fill:#3d3d3d}19%{fill:mediumseagreen}39%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
+.q4{fill:mediumseagreen;animation:r4 8s step-end infinite}@keyframes r4{0%{fill:#3d3d3d}24%{fill:mediumseagreen}39%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
+.q5{fill:mediumseagreen;animation:r5 8s step-end infinite}@keyframes r5{0%{fill:#3d3d3d}29%{fill:mediumseagreen}39%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
+.q6{fill:mediumseagreen;animation:r6 8s step-end infinite}@keyframes r6{0%{fill:#3d3d3d}34%{fill:mediumseagreen}39%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
+.q7{fill:#3d3d3d;animation:r7 8s step-end infinite}@keyframes r7{0%{fill:#3d3d3d}39%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
+.q8{fill:#3d3d3d;animation:r8 8s step-end infinite}@keyframes r8{0%{fill:#3d3d3d}44%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
+.q9{fill:#3d3d3d;animation:r9 8s step-end infinite}@keyframes r9{0%{fill:#3d3d3d}49%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
+.q10{fill:#3d3d3d;animation:r10 8s step-end infinite}@keyframes r10{0%{fill:#3d3d3d}54%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
+.q11{fill:#3d3d3d;animation:r11 8s step-end infinite}@keyframes r11{0%{fill:#3d3d3d}59%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
+.q12{fill:#3d3d3d;animation:r12 8s step-end infinite}@keyframes r12{0%{fill:#3d3d3d}64%{fill:tomato}96%{fill:#3d3d3d}}
+.q13{fill:#3d3d3d;animation:r13 8s step-end infinite}@keyframes r13{0%{fill:#3d3d3d}69%{fill:tomato}96%{fill:#3d3d3d}}
+.q14{fill:#3d3d3d;animation:r14 8s step-end infinite}@keyframes r14{0%{fill:#3d3d3d}74%{fill:tomato}96%{fill:#3d3d3d}}
+.q15{fill:#3d3d3d;animation:r15 8s step-end infinite}@keyframes r15{0%{fill:#3d3d3d}79%{fill:tomato}96%{fill:#3d3d3d}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="399" height="119" rx="4" fill="#121212" stroke="#333"/>
+<text x="112" y="46" fill="#f2f2f2" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" font-weight="600">cool-token-usage-ring</text>
+<text fill="#a8a8a8" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="14"><tspan x="112" y="72">Your Claude Code limits as a ring</tspan><tspan x="112" y="92">in the Windows 11 taskbar</tspan></text>
+<path class="q0" d="M51 28h9v9h-9z"/>
+<path class="q1" d="M60 28h9v9h-9z"/>
+<path class="q2" d="M69 37h9v9h-9z"/>
+<path class="q3" d="M78 46h9v9h-9z"/>
+<path class="q4" d="M78 55h9v9h-9z"/>
+<path class="q5" d="M78 64h9v9h-9z"/>
+<path class="q6" d="M69 73h9v9h-9z"/>
+<path class="q7" d="M60 82h9v9h-9z"/>
+<path class="q8" d="M51 82h9v9h-9z"/>
+<path class="q9" d="M42 82h9v9h-9z"/>
+<path class="q10" d="M33 73h9v9h-9z"/>
+<path class="q11" d="M24 64h9v9h-9z"/>
+<path class="q12" d="M24 55h9v9h-9z"/>
+<path class="q13" d="M24 46h9v9h-9z"/>
+<path class="q14" d="M33 37h9v9h-9z"/>
+<path class="q15" d="M42 28h9v9h-9z"/>
+<path class="p" fill="orange" d="M51 55h9v9h-9z"/>
+</svg>
