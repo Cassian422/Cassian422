@@ -18,4 +18,4 @@ function Save-Card($file, $title, $line1, $line2, $css, $art) {
 $css = '.e{animation:e 4s step-end infinite}@keyframes e{0%{opacity:1}60%{opacity:0}64%{opacity:1}70%{opacity:0}74%{opacity:1}}'
 $art = (Get-Art @('.#####.', '.#####.', 'f#f#f#f', 'f#fff#f', '.#fff#.', '.fkkkf.', '..fff..') @{ '#' = 'saddlebrown'; f = 'burlywood'; k = $bg }) +
     "`n<path class=`"e`" fill=`"$bg`" d=`"M42 55h9v9h-9zM60 55h9v9h-9z`"/>"
-Save-Card 'monkey.svg' 'My Gorilla Tag mods' 'The mods I play with' '' $css $art
+Save-Card 'monkey.svg' 'My old Gorilla Tag mods' 'The mods I used to play with' '' $css $art

@@ -11,4 +11,4 @@
 
 <a href="https://github.com/Cassian422/cool-token-usage-ring"><img src="assets/ring.svg" alt="cool-token-usage-ring: your Claude Code limits as a ring in the Windows 11 taskbar" width="416"></a>
 <a href="https://github.com/Cassian422/reply-token-count"><img src="assets/count.svg" alt="reply-token-count: how many tokens Claude wrote, on the line that closes each reply" width="416"></a>
-<a href="https://github.com/Cassian422/My-Gorilla-tag-s-MOD"><img src="assets/monkey.svg" alt="My Gorilla Tag mods: the mods I play with" width="416"></a>
+<a href="https://github.com/Cassian422/My-Old-Gorilla-tag-s-MOD"><img src="assets/monkey.svg" alt="My old Gorilla Tag mods: the mods I used to play with" width="416"></a>
