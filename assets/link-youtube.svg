@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="276" height="56" viewBox="0 0 276 56" role="img" aria-label="YouTube: @cassian42">
 <style>
-
+path{shape-rendering:crispEdges}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <rect x=".5" y=".5" width="275" height="55" rx="4" fill="#121212" stroke="#333"/>
-<path fill="red" d="M18 18h20v4h-20zM14 22h28v4h-28zM14 26h28v4h-28zM14 30h28v4h-28zM18 34h20v4h-20z"/>
-<path fill="white" d="M25 23h2v2h-2zM25 25h4v2h-4zM25 27h6v2h-6zM25 29h4v2h-4zM25 31h2v2h-2z"/>
+<path fill="red" d="M16 18h24v2h-24zM14 20h28v2h-28zM14 22h10v2h-10zM26 22h16v2h-16zM14 24h10v2h-10zM30 24h12v2h-12zM14 26h10v2h-10zM34 26h8v2h-8zM14 28h10v2h-10zM34 28h8v2h-8zM14 30h10v2h-10zM30 30h12v2h-12zM14 32h10v2h-10zM26 32h16v2h-16zM14 34h28v2h-28zM16 36h24v2h-24z"/>
+<path fill="white" d="M24 22h2v2h-2zM24 24h6v2h-6zM24 26h10v2h-10zM24 28h10v2h-10zM24 30h6v2h-6zM24 32h2v2h-2z"/>
 <text font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif"><tspan x="54" y="25" fill="#f2f2f2" font-size="15" font-weight="600">YouTube</tspan><tspan x="54" y="42" fill="#a8a8a8" font-size="13">@cassian42</tspan></text>
 </svg>

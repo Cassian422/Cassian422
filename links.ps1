@@ -1,19 +1,28 @@
-# Link buttons, one per network. Loaded by build.ps1 after cards.ps1.
+# Link buttons, one per network, drawn from 14x14 pixel art. Loaded by build.ps1 after cards.ps1.
 
-$chevron = '#..', '##.', '###', '##.', '#..'
-
-function Save-Link($file, $name, $handle, $rows, $colors, $extra = '') {
+function Save-Link($file, $name, $handle, $colors, $rows) {
     $body = "<rect x=`".5`" y=`".5`" width=`"275`" height=`"55`" rx=`"4`" fill=`"$bg`" stroke=`"#333`"/>" +
-        (Get-Art $rows $colors 14 14 4) + $extra +
+        (Get-Art $rows $colors 14 14 2) +
         "`n<text font-family=`"$sans`"><tspan x=`"54`" y=`"25`" fill=`"$ink`" font-size=`"15`" font-weight=`"600`">$name</tspan>" +
         "<tspan x=`"54`" y=`"42`" fill=`"#a8a8a8`" font-size=`"13`">$handle</tspan></text>"
-    Save-Svg "link-$file.svg" 276 56 "${name}: $handle" '' $body
+    Save-Svg "link-$file.svg" 276 56 "${name}: $handle" $crisp $body
 }
 
-Save-Link 'youtube' 'YouTube' '@cassian42' @('.......', '.#####.', '#######', '#######', '#######', '.#####.', '.......') @{ '#' = 'red' } `
-    (Get-Art $chevron @{ '#' = 'white' } 25 23 2)
-Save-Link 'x' 'X' '@Cassian42' @('#.....#', '.#...#.', '..#.#..', '...#...', '..#.#..', '.#...#.', '#.....#') @{ '#' = $ink }
-Save-Link 'reddit' 'Reddit' 'r/Cassian42' @('....#..', '...#...', '.#####.', '#w###w#', '#######', '##www##', '.#####.') @{ '#' = 'orangered'; w = 'white' }
-Save-Link 'steam' 'Steam' 'Cassian42' @('.#####.', '###www#', '###w#w#', '###www#', '#ww####', '#ww####', '.#####.') @{ '#' = 'steelblue'; w = 'white' }
-Save-Link 'scratch' 'Scratch' 'cvdb' @('#.....#', '##...##', '#######', '#k###k#', '#######', '##www##', '.#####.') @{ '#' = 'orange'; k = $bg; w = 'white' }
-Save-Link 'duolingo' 'Duolingo' 'Cassian422' @('#.....#', '#######', '#wk#kw#', '#ww#ww#', '###o###', '#######', '.#####.') @{ '#' = 'limegreen'; w = 'white'; k = $bg; o = 'orange' }
+Save-Link 'youtube' 'YouTube' '@cassian42' @{ r = 'red'; w = 'white' } @(
+    '..............', '..............', '.rrrrrrrrrrrr.', 'rrrrrrrrrrrrrr', 'rrrrrwrrrrrrrr', 'rrrrrwwwrrrrrr', 'rrrrrwwwwwrrrr',
+    'rrrrrwwwwwrrrr', 'rrrrrwwwrrrrrr', 'rrrrrwrrrrrrrr', 'rrrrrrrrrrrrrr', '.rrrrrrrrrrrr.', '..............', '..............')
+Save-Link 'x' 'X' '@Cassian42' @{ w = $ink } @(
+    'wwwww......ww.', 'ww.ww.....ww..', '.ww.ww...ww...', '.ww..ww.ww....', '..ww.wwww.....', '...ww.ww......', '...ww..ww.....',
+    '....ww..ww....', '.....ww.ww....', '....wwww.ww...', '...ww.ww..ww..', '..ww...ww.ww..', '.ww.....ww.ww.', 'ww......wwwww.')
+Save-Link 'reddit' 'Reddit' 'r/Cassian42' @{ o = 'orangered'; w = 'white' } @(
+    '.........oo...', '......ooooo...', '......o..oo...', '......o.......', '...oooooooo...', 'oooooooooooooo', 'oooooooooooooo',
+    '.ooowwoowwooo.', '.ooowwoowwooo.', '.oooooooooooo.', '.oowoooooowoo.', '..oowwwwwwoo..', '...oooooooo...', '..............')
+Save-Link 'steam' 'Steam' 'Cassian42' @{ b = 'steelblue'; w = 'white' } @(
+    '....bbbbbb....', '..bbbbbbbbbb..', '.bbbbbbbwwwwb.', '.bbbbbbwwbbww.', 'bbbbbbbwbbbbwb', 'bbbbbbbwbbbbwb', 'wwbbbbbwwbbwwb',
+    'wwwwbbbwwwwwbb', 'bbwwwwwwwbbbbb', 'bbwbbbwwbbbbbb', '.bwbbbwbbbbbb.', '.bwwwwwbbbbbb.', '..bbbbbbbbbb..', '....bbbbbb....')
+Save-Link 'scratch' 'Scratch' 'cvdb' @{ o = 'orange'; w = 'white'; k = $bg } @(
+    '.o..........o.', '.oo........oo.', '.ooo......ooo.', '.oooooooooooo.', '.oooooooooooo.', 'oowwwoooowwwoo', 'oowkwoooowkwoo',
+    'oowwwoooowwwoo', 'ooooowkkwooooo', 'oowwwwwwwwwwoo', 'owwkwwwwwwkwwo', '.owwkkkkkkwwo.', '..owwwwwwwwo..', '...oooooooo...')
+Save-Link 'duolingo' 'Duolingo' 'Cassian422' @{ g = 'limegreen'; l = 'greenyellow'; w = 'white'; k = $bg; o = 'orange' } @(
+    'gg..........gg', 'gggg......gggg', 'gggggggggggggg', 'ggwwwwggwwwwgg', 'gwwwwwwwwwwwwg', 'gwwkkwwwwkkwwg', 'gwwkkwwwwkkwwg',
+    'gwwwwwoowwwwwg', 'ggwwwoooowwwgg', 'ggggggoogggggg', 'gggllllllllggg', 'ggllllllllllgg', '.gggggggggggg.', '..oo......oo..')

@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="276" height="56" viewBox="0 0 276 56" role="img" aria-label="Scratch: cvdb">
 <style>
-
+path{shape-rendering:crispEdges}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <rect x=".5" y=".5" width="275" height="55" rx="4" fill="#121212" stroke="#333"/>
-<path fill="white" d="M22 34h12v4h-12z"/>
-<path fill="orange" d="M14 14h4v4h-4zM38 14h4v4h-4zM14 18h8v4h-8zM34 18h8v4h-8zM14 22h28v4h-28zM14 26h4v4h-4zM22 26h12v4h-12zM38 26h4v4h-4zM14 30h28v4h-28zM14 34h8v4h-8zM34 34h8v4h-8zM18 38h20v4h-20z"/>
-<path fill="#121212" d="M18 26h4v4h-4zM34 26h4v4h-4z"/>
+<path fill="orange" d="M16 14h2v2h-2zM38 14h2v2h-2zM16 16h4v2h-4zM36 16h4v2h-4zM16 18h6v2h-6zM34 18h6v2h-6zM16 20h24v2h-24zM16 22h24v2h-24zM14 24h4v2h-4zM24 24h8v2h-8zM38 24h4v2h-4zM14 26h4v2h-4zM24 26h8v2h-8zM38 26h4v2h-4zM14 28h4v2h-4zM24 28h8v2h-8zM38 28h4v2h-4zM14 30h10v2h-10zM32 30h10v2h-10zM14 32h4v2h-4zM38 32h4v2h-4zM14 34h2v2h-2zM40 34h2v2h-2zM16 36h2v2h-2zM38 36h2v2h-2zM18 38h2v2h-2zM36 38h2v2h-2zM20 40h16v2h-16z"/>
+<path fill="white" d="M18 24h6v2h-6zM32 24h6v2h-6zM18 26h2v2h-2zM22 26h2v2h-2zM32 26h2v2h-2zM36 26h2v2h-2zM18 28h6v2h-6zM32 28h6v2h-6zM24 30h2v2h-2zM30 30h2v2h-2zM18 32h20v2h-20zM16 34h4v2h-4zM22 34h12v2h-12zM36 34h4v2h-4zM18 36h4v2h-4zM34 36h4v2h-4zM20 38h16v2h-16z"/>
+<path fill="#121212" d="M20 26h2v2h-2zM34 26h2v2h-2zM26 30h4v2h-4zM20 34h2v2h-2zM34 34h2v2h-2zM22 36h12v2h-12z"/>
 <text font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif"><tspan x="54" y="25" fill="#f2f2f2" font-size="15" font-weight="600">Scratch</tspan><tspan x="54" y="42" fill="#a8a8a8" font-size="13">cvdb</tspan></text>
 </svg>

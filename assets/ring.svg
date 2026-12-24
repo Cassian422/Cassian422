@@ -1,42 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" role="img" aria-label="cool-token-usage-ring: your Claude Code limits as a ring in the Windows 11 taskbar">
 <style>
-.p{animation:w 1s step-end infinite}@keyframes w{0%{fill:orange}50%{fill:#121212}}
-.q0{fill:mediumseagreen;animation:r0 8s step-end infinite}@keyframes r0{0%{fill:#3d3d3d}4%{fill:mediumseagreen}39%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
-.q1{fill:mediumseagreen;animation:r1 8s step-end infinite}@keyframes r1{0%{fill:#3d3d3d}9%{fill:mediumseagreen}39%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
-.q2{fill:mediumseagreen;animation:r2 8s step-end infinite}@keyframes r2{0%{fill:#3d3d3d}14%{fill:mediumseagreen}39%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
-.q3{fill:mediumseagreen;animation:r3 8s step-end infinite}@keyframes r3{0%{fill:#3d3d3d}19%{fill:mediumseagreen}39%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
-.q4{fill:mediumseagreen;animation:r4 8s step-end infinite}@keyframes r4{0%{fill:#3d3d3d}24%{fill:mediumseagreen}39%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
-.q5{fill:mediumseagreen;animation:r5 8s step-end infinite}@keyframes r5{0%{fill:#3d3d3d}29%{fill:mediumseagreen}39%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
-.q6{fill:mediumseagreen;animation:r6 8s step-end infinite}@keyframes r6{0%{fill:#3d3d3d}34%{fill:mediumseagreen}39%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
-.q7{fill:#3d3d3d;animation:r7 8s step-end infinite}@keyframes r7{0%{fill:#3d3d3d}39%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
-.q8{fill:#3d3d3d;animation:r8 8s step-end infinite}@keyframes r8{0%{fill:#3d3d3d}44%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
-.q9{fill:#3d3d3d;animation:r9 8s step-end infinite}@keyframes r9{0%{fill:#3d3d3d}49%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
-.q10{fill:#3d3d3d;animation:r10 8s step-end infinite}@keyframes r10{0%{fill:#3d3d3d}54%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
-.q11{fill:#3d3d3d;animation:r11 8s step-end infinite}@keyframes r11{0%{fill:#3d3d3d}59%{fill:orange}64%{fill:tomato}96%{fill:#3d3d3d}}
-.q12{fill:#3d3d3d;animation:r12 8s step-end infinite}@keyframes r12{0%{fill:#3d3d3d}64%{fill:tomato}96%{fill:#3d3d3d}}
-.q13{fill:#3d3d3d;animation:r13 8s step-end infinite}@keyframes r13{0%{fill:#3d3d3d}69%{fill:tomato}96%{fill:#3d3d3d}}
-.q14{fill:#3d3d3d;animation:r14 8s step-end infinite}@keyframes r14{0%{fill:#3d3d3d}74%{fill:tomato}96%{fill:#3d3d3d}}
-.q15{fill:#3d3d3d;animation:r15 8s step-end infinite}@keyframes r15{0%{fill:#3d3d3d}79%{fill:tomato}96%{fill:#3d3d3d}}
+path{shape-rendering:crispEdges}
+.p{transform-origin:55.5px 59.5px;animation:w 1.2s steps(4) infinite}@keyframes w{to{transform:rotate(360deg)}}
+.q0{fill:mediumseagreen;animation:r0 8s step-end infinite}@keyframes r0{0%{fill:#3d3d3d}4%{fill:mediumseagreen}46%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q1{fill:mediumseagreen;animation:r1 8s step-end infinite}@keyframes r1{0%{fill:#3d3d3d}7.5%{fill:mediumseagreen}46%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q2{fill:mediumseagreen;animation:r2 8s step-end infinite}@keyframes r2{0%{fill:#3d3d3d}11%{fill:mediumseagreen}46%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q3{fill:mediumseagreen;animation:r3 8s step-end infinite}@keyframes r3{0%{fill:#3d3d3d}14.5%{fill:mediumseagreen}46%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q4{fill:mediumseagreen;animation:r4 8s step-end infinite}@keyframes r4{0%{fill:#3d3d3d}18%{fill:mediumseagreen}46%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q5{fill:mediumseagreen;animation:r5 8s step-end infinite}@keyframes r5{0%{fill:#3d3d3d}21.5%{fill:mediumseagreen}46%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q6{fill:mediumseagreen;animation:r6 8s step-end infinite}@keyframes r6{0%{fill:#3d3d3d}25%{fill:mediumseagreen}46%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q7{fill:mediumseagreen;animation:r7 8s step-end infinite}@keyframes r7{0%{fill:#3d3d3d}28.5%{fill:mediumseagreen}46%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q8{fill:mediumseagreen;animation:r8 8s step-end infinite}@keyframes r8{0%{fill:#3d3d3d}32%{fill:mediumseagreen}46%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q9{fill:mediumseagreen;animation:r9 8s step-end infinite}@keyframes r9{0%{fill:#3d3d3d}35.5%{fill:mediumseagreen}46%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q10{fill:mediumseagreen;animation:r10 8s step-end infinite}@keyframes r10{0%{fill:#3d3d3d}39%{fill:mediumseagreen}46%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q11{fill:#3d3d3d;animation:r11 8s step-end infinite}@keyframes r11{0%{fill:#3d3d3d}42.5%{fill:mediumseagreen}46%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q12{fill:#3d3d3d;animation:r12 8s step-end infinite}@keyframes r12{0%{fill:#3d3d3d}46%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q13{fill:#3d3d3d;animation:r13 8s step-end infinite}@keyframes r13{0%{fill:#3d3d3d}49.5%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q14{fill:#3d3d3d;animation:r14 8s step-end infinite}@keyframes r14{0%{fill:#3d3d3d}53%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q15{fill:#3d3d3d;animation:r15 8s step-end infinite}@keyframes r15{0%{fill:#3d3d3d}56.5%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q16{fill:#3d3d3d;animation:r16 8s step-end infinite}@keyframes r16{0%{fill:#3d3d3d}60%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q17{fill:#3d3d3d;animation:r17 8s step-end infinite}@keyframes r17{0%{fill:#3d3d3d}63.5%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q18{fill:#3d3d3d;animation:r18 8s step-end infinite}@keyframes r18{0%{fill:#3d3d3d}67%{fill:orange}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q19{fill:#3d3d3d;animation:r19 8s step-end infinite}@keyframes r19{0%{fill:#3d3d3d}70.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q20{fill:#3d3d3d;animation:r20 8s step-end infinite}@keyframes r20{0%{fill:#3d3d3d}74%{fill:tomato}96%{fill:#3d3d3d}}
+.q21{fill:#3d3d3d;animation:r21 8s step-end infinite}@keyframes r21{0%{fill:#3d3d3d}77.5%{fill:tomato}96%{fill:#3d3d3d}}
+.q22{fill:#3d3d3d;animation:r22 8s step-end infinite}@keyframes r22{0%{fill:#3d3d3d}81%{fill:tomato}96%{fill:#3d3d3d}}
+.q23{fill:#3d3d3d;animation:r23 8s step-end infinite}@keyframes r23{0%{fill:#3d3d3d}84.5%{fill:tomato}96%{fill:#3d3d3d}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <rect x=".5" y=".5" width="399" height="119" rx="4" fill="#121212" stroke="#333"/>
 <text x="112" y="46" fill="#f2f2f2" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" font-weight="600">cool-token-usage-ring</text>
 <text fill="#a8a8a8" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="14"><tspan x="112" y="72">Your Claude Code limits as a ring</tspan><tspan x="112" y="92">in the Windows 11 taskbar</tspan></text>
-<path class="q0" d="M51 28h9v9h-9z"/>
-<path class="q1" d="M60 28h9v9h-9z"/>
-<path class="q2" d="M69 37h9v9h-9z"/>
-<path class="q3" d="M78 46h9v9h-9z"/>
-<path class="q4" d="M78 55h9v9h-9z"/>
-<path class="q5" d="M78 64h9v9h-9z"/>
-<path class="q6" d="M69 73h9v9h-9z"/>
-<path class="q7" d="M60 82h9v9h-9z"/>
-<path class="q8" d="M51 82h9v9h-9z"/>
-<path class="q9" d="M42 82h9v9h-9z"/>
-<path class="q10" d="M33 73h9v9h-9z"/>
-<path class="q11" d="M24 64h9v9h-9z"/>
-<path class="q12" d="M24 55h9v9h-9z"/>
-<path class="q13" d="M24 46h9v9h-9z"/>
-<path class="q14" d="M33 37h9v9h-9z"/>
-<path class="q15" d="M42 28h9v9h-9z"/>
-<path class="p" fill="orange" d="M51 55h9v9h-9z"/>
+<path class="q0" d="M53 27h5v5h-5zM58 27h5v5h-5zM53 32h5v5h-5zM58 32h5v5h-5z"/>
+<path class="q1" d="M63 27h5v5h-5zM63 32h5v5h-5zM63 37h5v5h-5z"/>
+<path class="q2" d="M68 32h5v5h-5zM73 32h5v5h-5zM68 37h5v5h-5z"/>
+<path class="q3" d="M73 37h5v5h-5zM78 37h5v5h-5zM73 42h5v5h-5zM78 42h5v5h-5z"/>
+<path class="q4" d="M73 47h5v5h-5zM78 47h5v5h-5zM83 47h5v5h-5z"/>
+<path class="q5" d="M78 52h5v5h-5zM83 52h5v5h-5z"/>
+<path class="q6" d="M78 57h5v5h-5zM83 57h5v5h-5zM78 62h5v5h-5zM83 62h5v5h-5z"/>
+<path class="q7" d="M73 67h5v5h-5zM78 67h5v5h-5zM83 67h5v5h-5z"/>
+<path class="q8" d="M73 72h5v5h-5zM78 72h5v5h-5zM78 77h5v5h-5z"/>
+<path class="q9" d="M68 77h5v5h-5zM73 77h5v5h-5zM68 82h5v5h-5zM73 82h5v5h-5z"/>
+<path class="q10" d="M63 77h5v5h-5zM63 82h5v5h-5zM63 87h5v5h-5z"/>
+<path class="q11" d="M58 82h5v5h-5zM58 87h5v5h-5z"/>
+<path class="q12" d="M48 82h5v5h-5zM53 82h5v5h-5zM48 87h5v5h-5zM53 87h5v5h-5z"/>
+<path class="q13" d="M43 77h5v5h-5zM43 82h5v5h-5zM43 87h5v5h-5z"/>
+<path class="q14" d="M38 77h5v5h-5zM33 82h5v5h-5zM38 82h5v5h-5z"/>
+<path class="q15" d="M28 72h5v5h-5zM33 72h5v5h-5zM28 77h5v5h-5zM33 77h5v5h-5z"/>
+<path class="q16" d="M23 67h5v5h-5zM28 67h5v5h-5zM33 67h5v5h-5z"/>
+<path class="q17" d="M23 62h5v5h-5zM28 62h5v5h-5z"/>
+<path class="q18" d="M23 52h5v5h-5zM28 52h5v5h-5zM23 57h5v5h-5zM28 57h5v5h-5z"/>
+<path class="q19" d="M23 47h5v5h-5zM28 47h5v5h-5zM33 47h5v5h-5z"/>
+<path class="q20" d="M28 37h5v5h-5zM28 42h5v5h-5zM33 42h5v5h-5z"/>
+<path class="q21" d="M33 32h5v5h-5zM38 32h5v5h-5zM33 37h5v5h-5zM38 37h5v5h-5z"/>
+<path class="q22" d="M43 27h5v5h-5zM43 32h5v5h-5zM43 37h5v5h-5z"/>
+<path class="q23" d="M48 27h5v5h-5zM48 32h5v5h-5z"/>
+<path class="p" fill="orange" d="M48 52h15v10h-5v-5h-5v5h-5z"/>
 </svg>

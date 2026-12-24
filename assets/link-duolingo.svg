@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="276" height="56" viewBox="0 0 276 56" role="img" aria-label="Duolingo: Cassian422">
 <style>
-
+path{shape-rendering:crispEdges}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <rect x=".5" y=".5" width="275" height="55" rx="4" fill="#121212" stroke="#333"/>
-<path fill="orange" d="M26 30h4v4h-4z"/>
-<path fill="white" d="M18 22h4v4h-4zM34 22h4v4h-4zM18 26h8v4h-8zM30 26h8v4h-8z"/>
-<path fill="limegreen" d="M14 14h4v4h-4zM38 14h4v4h-4zM14 18h28v4h-28zM14 22h4v4h-4zM26 22h4v4h-4zM38 22h4v4h-4zM14 26h4v4h-4zM26 26h4v4h-4zM38 26h4v4h-4zM14 30h12v4h-12zM30 30h12v4h-12zM14 34h28v4h-28zM18 38h20v4h-20z"/>
-<path fill="#121212" d="M22 22h4v4h-4zM30 22h4v4h-4z"/>
+<path fill="limegreen" d="M14 14h4v2h-4zM38 14h4v2h-4zM14 16h8v2h-8zM34 16h8v2h-8zM14 18h28v2h-28zM14 20h4v2h-4zM26 20h4v2h-4zM38 20h4v2h-4zM14 22h2v2h-2zM40 22h2v2h-2zM14 24h2v2h-2zM40 24h2v2h-2zM14 26h2v2h-2zM40 26h2v2h-2zM14 28h2v2h-2zM40 28h2v2h-2zM14 30h4v2h-4zM38 30h4v2h-4zM14 32h12v2h-12zM30 32h12v2h-12zM14 34h6v2h-6zM36 34h6v2h-6zM14 36h4v2h-4zM38 36h4v2h-4zM16 38h24v2h-24z"/>
+<path fill="greenyellow" d="M20 34h16v2h-16zM18 36h20v2h-20z"/>
+<path fill="white" d="M18 20h8v2h-8zM30 20h8v2h-8zM16 22h24v2h-24zM16 24h4v2h-4zM24 24h8v2h-8zM36 24h4v2h-4zM16 26h4v2h-4zM24 26h8v2h-8zM36 26h4v2h-4zM16 28h10v2h-10zM30 28h10v2h-10zM18 30h6v2h-6zM32 30h6v2h-6z"/>
+<path fill="#121212" d="M20 24h4v2h-4zM32 24h4v2h-4zM20 26h4v2h-4zM32 26h4v2h-4z"/>
+<path fill="orange" d="M26 28h4v2h-4zM24 30h8v2h-8zM26 32h4v2h-4zM18 40h4v2h-4zM34 40h4v2h-4z"/>
 <text font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif"><tspan x="54" y="25" fill="#f2f2f2" font-size="15" font-weight="600">Duolingo</tspan><tspan x="54" y="42" fill="#a8a8a8" font-size="13">Cassian422</tspan></text>
 </svg>

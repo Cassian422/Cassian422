@@ -108,45 +108,53 @@ function Get-CardBody($title, $line1, $line2) {
 "@
 }
 
-# Ring: 16 pixels, clockwise, green / orange from 50 % / red from 80 % like the tray icon
-$ring = @(3, 0), @(4, 0), @(5, 1), @(6, 2), @(6, 3), @(6, 4), @(5, 5), @(4, 6), @(3, 6), @(2, 6), @(1, 5), @(0, 4), @(0, 3), @(0, 2), @(1, 1), @(2, 0)
-$css = '.p{animation:w 1s step-end infinite}@keyframes w{0%{fill:orange}50%{fill:#121212}}'
+$crisp = 'path{shape-rendering:crispEdges}'
+
+# Ring on a 13x13 grid, filled clockwise in 24 steps: green / orange from 50 % / red from 80 % like the tray icon
+$steps = @{}
+foreach ($y in 0..12) { foreach ($x in 0..12) {
+    $dist = [math]::Sqrt(($x - 6) * ($x - 6) + ($y - 6) * ($y - 6))
+    if ($dist -lt 4.4 -or $dist -gt 6.5) { continue }
+    $turn = [math]::Atan2($x - 6, 6 - $y) / (2 * [math]::PI)
+    if ($turn -lt 0) { $turn += 1 }
+    $steps[[int][math]::Floor($turn * 24 + 0.001)] += "M$(23 + $x * 5) $(27 + $y * 5)h5v5h-5z"
+} }
+$css = "$crisp`n.p{transform-origin:55.5px 59.5px;animation:w 1.2s steps(4) infinite}@keyframes w{to{transform:rotate(360deg)}}"
 $body = Get-CardBody 'cool-token-usage-ring' 'Your Claude Code limits as a ring' 'in the Windows 11 taskbar'
-$step = 5
-for ($i = 0; $i -lt 16; $i++) {
-    $a = 4 + $i * $step
-    $k = "0%{fill:$off}"
-    $colors = @(@(0, 'mediumseagreen'), @(7, 'orange'), @(12, 'tomato'))
+$colors = @(@(0, 'mediumseagreen'), @(12, 'orange'), @(19, 'tomato'))
+for ($i = 0; $i -lt 24; $i++) {
+    if (-not $steps[$i]) { continue }
     $now = ($colors | Where-Object { $_[0] -le $i } | Select-Object -Last 1)[1]
-    $k += "$a%{fill:$now}"
-    foreach ($c in $colors) { if ($c[0] -gt $i) { $k += "$(4 + $c[0] * $step)%{fill:$($c[1])}" } }
-    $k += "96%{fill:$off}"
-    $rest = if ($i -lt 7) { 'mediumseagreen' } else { $off }
-    $css += "`n.q$i{fill:$rest;animation:r$i 8s step-end infinite}@keyframes r$i{$k}"
-    $body += "`n<path class=`"q$i`" d=`"M$(24 + $ring[$i][0] * 9) $(28 + $ring[$i][1] * 9)h9v9h-9z`"/>"
+    $k = "0%{fill:$off}$(4 + $i * 3.5)%{fill:$now}"
+    foreach ($c in $colors) { if ($c[0] -gt $i) { $k += "$(4 + $c[0] * 3.5)%{fill:$($c[1])}" } }
+    $rest = if ($i -lt 11) { 'mediumseagreen' } else { $off }
+    $css += "`n.q$i{fill:$rest;animation:r$i 8s step-end infinite}@keyframes r$i{${k}96%{fill:$off}}"
+    $body += "`n<path class=`"q$i`" d=`"$($steps[$i])`"/>"
 }
-$body += "`n<path class=`"p`" fill=`"orange`" d=`"M51 55h9v9h-9z`"/>"
+$body += "`n<path class=`"p`" fill=`"orange`" d=`"M48 52h15v10h-5v-5h-5v5h-5z`"/>"
 Save-Svg 'ring.svg' 400 120 'cool-token-usage-ring: your Claude Code limits as a ring in the Windows 11 taskbar' $css $body
 
-# Counter: four pixel digits that roll up to 2222
+# Counter: four 5x7 digits that roll up to 2222
 $digits = @(
-    @('###', '#.#', '#.#', '#.#', '###'), @('.#.', '##.', '.#.', '.#.', '###'), @('###', '..#', '###', '#..', '###'),
-    @('###', '..#', '###', '..#', '###'), @('#.#', '#.#', '###', '..#', '..#'), @('###', '#..', '###', '..#', '###'),
-    @('###', '#..', '###', '#.#', '###'), @('###', '..#', '..#', '..#', '..#'), @('###', '#.#', '###', '#.#', '###'),
-    @('###', '#.#', '###', '..#', '###'))
+    @('.###.', '#...#', '#..##', '#.#.#', '##..#', '#...#', '.###.'), @('..#..', '.##..', '..#..', '..#..', '..#..', '..#..', '.###.'),
+    @('.###.', '#...#', '....#', '...#.', '..#..', '.#...', '#####'), @('.###.', '#...#', '....#', '..##.', '....#', '#...#', '.###.'),
+    @('...#.', '..##.', '.#.#.', '#..#.', '#####', '...#.', '...#.'), @('#####', '#....', '####.', '....#', '....#', '#...#', '.###.'),
+    @('..##.', '.#...', '#....', '####.', '#...#', '#...#', '.###.'), @('#####', '....#', '...#.', '..#..', '.#...', '.#...', '.#...'),
+    @('.###.', '#...#', '#...#', '.###.', '#...#', '#...#', '.###.'), @('.###.', '#...#', '#...#', '.####', '....#', '...#.', '.##..'))
 $values = '0000', '0013', '0096', '0184', '0277', '0391', '0508', '0640', '0765', '0902', '1037', '1175', '1290', '1388', '1504', '1609', '1741', '1874', '1966', '2051', '2138', '2222'
-$css = ".n{fill:deepskyblue}`n.a{fill:deepskyblue;animation:a .8s step-end infinite}@keyframes a{0%{transform:translateY(0)}50%{transform:translateY(4px)}}"
+$css = "$crisp`n.n{fill:deepskyblue}`n.a{animation:a .8s step-end infinite}@keyframes a{0%{transform:translateY(0)}50%{transform:translateY(3px)}}"
 $body = Get-CardBody 'reply-token-count' 'How many tokens Claude wrote,' 'on the line that closes each reply'
 $strip = ''
-for ($n = 0; $n -lt 10; $n++) { $strip += Get-PixelPath $digits[$n] 0 ($n * 30) 4 }
-$body += "`n<defs><clipPath id=`"k`"><path d=`"M24 68h64v20h-64z`"/></clipPath><path id=`"s`" d=`"$strip`"/></defs>"
-$body += "`n<path class=`"a`" d=`"$(Get-PixelPath @('..#..', '..#..', '#.#.#', '.###.', '..#..') 45 32 4.4)`"/>"
+for ($n = 0; $n -lt 10; $n++) { $strip += Get-PixelPath $digits[$n] 0 ($n * 30) 3 }
+$body += "`n<defs><clipPath id=`"k`"><path d=`"M22 66h69v21h-69z`"/></clipPath><path id=`"s`" d=`"$strip`"/></defs>"
+$body += "`n<g class=`"a`"><path fill=`"deepskyblue`" d=`"$(Get-PixelPath @('...##', '...##', '...##', '...##', '#######', '.#####', '..###', '...#') 43 30 3)`"/>"
+$body += "<path fill=`"steelblue`" d=`"$(Get-PixelPath @('.....#', '.....#', '.....#', '.....#', '.......##', '......##', '.....##', '....##', '....#') 43 30 3)`"/></g>"
 $body += "`n<g clip-path=`"url(#k)`">"
 for ($c = 0; $c -lt 4; $c++) {
     $k = ''
     for ($v = 0; $v -lt $values.Count; $v++) { $k += "$(Format-Pct ($v * 2.6))%{transform:translateY(-$(30 * [int][string]$values[$v][$c])px)}" }
     $css += "`n.o$c{transform:translateY(-60px);animation:o$c 6s step-end infinite}@keyframes o$c{$k}"
-    $body += "<g transform=`"translate($(24 + $c * 16.5) 68)`"><use class=`"n o$c`" href=`"#s`"/></g>"
+    $body += "<g transform=`"translate($(22 + $c * 18) 66)`"><use class=`"n o$c`" href=`"#s`"/></g>"
 }
 $body += '</g>'
 Save-Svg 'count.svg' 400 120 'reply-token-count: how many tokens Claude wrote, on the line that closes each reply' $css $body
