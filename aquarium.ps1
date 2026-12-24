@@ -161,6 +161,21 @@ rr............
 .rrrr.........
 '@
 
+# The mascot of Claude Code, it walks on the sand
+$palette['x'] = '#d97757'
+$claude = @'
+..xxxxxxxxxxxxx..
+..xxxxxxxxxxxxx..
+..xxkxxxxxxxkxx..
+..xxkxxxxxxxkxx..
+xxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxx
+..xxxxxxxxxxxxx..
+..xxxxxxxxxxxxx..
+'@
+$claudeA = "..x.x.......x.x..`n..x.x.......x.x.."
+$claudeB = "...x.x.....x.x...`n...x.x.....x.x..."
+
 # The colors of a fish come from outside, so they are classes here
 $inks = @{ M = 'class="m"'; S = 'class="s"'; L = 'class="l"' }
 function Get-Fish([string]$art, [int]$tail) {
@@ -200,6 +215,7 @@ text{font:600 11px 'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif
 $defs = ''
 foreach ($k in $fishes.Keys) { $defs += "<g id=`"$k`">$(-join (Get-Fish $fishes[$k] $(if ($k -in 'jelly', 'turtle') { 0 } else { 4 })))</g>`n" }
 $defs += "<g id=`"diver`"><g transform=`"translate(-19.5 -19.5)`">$(Get-Sprite $pics.cube 0 0 3 'M>o S>O p>r')$(Get-Sprite $snorkel -6 -15 3)</g></g>`n"
+$defs += "<g id=`"claude`"><g transform=`"translate(-25.5 -15)`">$(Get-Sprite $claude 0 0 3)$(Get-Turns (Get-Sprite $claudeA 0 24 3) (Get-Sprite $claudeB 0 24 3))</g></g>`n"
 # Stars around the legendary fish
 $defs += "<g id=`"shine`" fill=`"white`"><path class=`"tw`" d=`"M-48-18h3v3h-3zM40-21h3v3h-3zM6 21h3v3h-3z`"/><path class=`"tw`" style=`"animation-delay:-.5s`" d=`"M-20-24h3v3h-3zM45 12h3v3h-3zM-39 18h3v3h-3z`"/></g>"
 

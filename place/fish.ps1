@@ -70,6 +70,8 @@ $school = foreach ($name in $people | Sort-Object { (Get-Kind $_).bytes[7] }, { 
     $wide = [int](66 * $k.size)
     "<g class=`"who`" data-name=`"$name`" data-kind=`"$($called[$k.shape])`" data-rank=`"$($k.rank)`" transform=`"translate(0 $y)`" style=`"--a:${from}px;--b:${to}px;--t:${time}s;--d:-${late}s;--m:$($k.main);--s:$($k.shade);--l:$($k.second)`"><g class=`"go`"><g class=`"bob`"><rect x=`"-$($wide / 2)`" y=`"-$tall`" width=`"$wide`" height=`"$($tall * 2 + 16)`" fill=`"none`" pointer-events=`"all`"/><g class=`"turn t`"><g class=`"grow`"><use href=`"#$($k.shape)`" transform=`"scale($scale)`"/></g></g>$(if ($k.rank -eq 'legendary') { '<use href="#shine"/>' })<text y=`"$($tall + 13)`">$name</text></g></g></g>"
 }
+# Claude drew all this, so it lives there too: on the sand, in front of the others
+$school = @($school) + '<g class="who" data-name="Claude" data-kind="built this aquarium" data-rank="owner" data-url="https://claude.com/claude-code" transform="translate(0 243)" style="--a:70px;--b:770px;--t:58s;--d:-9s"><g class="go"><rect x="-33" y="-20" width="66" height="50" fill="none" pointer-events="all"/><g class="turn t"><g class="grow"><use href="#claude"/></g></g><text y="28">Claude</text></g></g>'
 $file = Get-ChildItem (Join-Path (Split-Path $PSScriptRoot) 'assets') -Filter 'aquarium.*.svg' | Select-Object -First 1
 $svg = [IO.File]::ReadAllText($file.FullName)
 if (-not $svg.Contains('<!--fish-->')) { throw 'No place for the fish' }

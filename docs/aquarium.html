@@ -72,7 +72,7 @@ async function load() {
       f.setAttribute('tabindex', '0');
       f.onpointerenter = f.onfocus = () => show(f);
       f.onpointerleave = f.onblur = () => show(null);
-      f.onclick = () => open('https://github.com/' + encodeURIComponent(f.dataset.name), '_blank', 'noopener');
+      f.onclick = () => open(f.dataset.url || 'https://github.com/' + encodeURIComponent(f.dataset.name), '_blank', 'noopener');
     }
     $('status').textContent = '';
   } catch { if (!last) $('status').textContent = 'The aquarium could not be loaded. Try again in a few minutes.'; }
