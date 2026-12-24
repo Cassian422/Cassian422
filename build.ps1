@@ -6,7 +6,6 @@ New-Item -ItemType Directory -Force $out | Out-Null
 $bg = '#121212'
 $off = '#3d3d3d'
 $ink = '#f2f2f2'
-$trio = 'gold', 'deepskyblue', 'tomato'
 $sans = "'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif"
 
 function Format-Pct([double]$v) { [math]::Round($v, 3).ToString([Globalization.CultureInfo]::InvariantCulture) }
@@ -37,25 +36,30 @@ $body
 }
 
 # ---------------------------------------------------------------- banner
+# 14x20 letters: each line is "how many times", then the row
+function Expand-Glyph($lines) { foreach ($l in $lines) { $n, $row = $l -split ' '; for ($q = 0; $q -lt [int]$n; $q++) { $row } } }
+$round = '1 ..##########..', '1 .############.', '2 ##############'
+$foot = '2 ##############', '1 .############.', '1 ..##########..'
 $font = @{
-    'C' = '#####', '#....', '#....', '#....', '#....', '#....', '#####'
-    'A' = '#####', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'
-    'S' = '#####', '#....', '#....', '#####', '....#', '....#', '#####'
-    'I' = '#####', '..#..', '..#..', '..#..', '..#..', '..#..', '#####'
-    'N' = '#...#', '#...#', '##..#', '#.#.#', '#..##', '#...#', '#...#'
-    '4' = '...#.', '..##.', '.#.#.', '#..#.', '#####', '...#.', '...#.'
-    '2' = '#####', '....#', '....#', '#####', '#....', '#....', '#####'
+    'C' = Expand-Glyph ($round + '2 ####......####', '8 ####..........', '2 ####......####' + $foot)
+    'A' = Expand-Glyph ($round + '5 ####......####', '3 ##############', '8 ####......####')
+    'S' = Expand-Glyph ($round + '1 ####......####', '3 ####..........', '1 ############..', '1 #############.', '1 .#############', '1 ..############', '3 ..........####', '1 ####......####' + $foot)
+    'I' = Expand-Glyph ('4 ##############', '12 .....####.....', '4 ##############')
+    'N' = Expand-Glyph ('2 ####......####', '2 #####.....####', '2 ######....####', '2 #######...####', '2 ########..####', '1 ####.####.####', '2 ####..########', '2 ####...#######', '2 ####....######', '2 ####.....#####', '1 ####......####')
+    '4' = Expand-Glyph ('1 .......#####..', '1 ......######..', '2 .....#######..', '1 ....########..', '1 ....###.####..', '1 ...####.####..', '1 ...###..####..', '1 ..####..####..', '1 ..###...####..', '1 .####...####..', '1 .###....####..', '4 ##############', '4 ........####..')
+    '2' = Expand-Glyph ($round + '2 ####......####', '2 ..........####', '1 .........#####', '1 ........#####.', '1 .......#####..', '1 ......#####...', '1 .....#####....', '1 ....#####.....', '1 ...#####......', '1 ..#####.......', '4 ##############')
 }
+# Body, lit edge, shaded edge
+$tones = @('gold', '#ffef9e', '#c99700'), @('deepskyblue', '#a5e6ff', '#0086b8'), @('tomato', '#ffab99', '#c23a22')
+$dark = '#3d3d3d', '#525252', '#2a2a2a'
 $word = 'CASSIAN42'
-$cell = 14; $left = 49; $top = 92
+$cell = 5; $left = 49; $top = 92; $pitch = 84
 $loop = 7.5; $hop = 0.4 / $loop * 100
 
-# Pixel column of each landing (twice on the N) and the letter it hits
-$cols = 2, 8, 14, 20, 26, 32, 36, 40, 45, 50
-$hits = 0, 1, 2, 3, 4, 5, 6, 6, 7, 8
-
+# Letter hit by each landing and where on it, in pixels (twice on the N)
+$lands = @(0, 35), @(1, 35), @(2, 35), @(3, 35), @(4, 35), @(5, 35), @(6, 10), @(6, 60), @(7, 48), @(8, 35)
 $xs = @(-30)
-foreach ($c in $cols) { $xs += $left + ($c + 0.5) * $cell }
+foreach ($p in $lands) { $xs += $left + $p[0] * $pitch + $p[1] }
 $xs += 870
 
 $kx = ''; $ky = ''; $kr = ''
@@ -73,30 +77,52 @@ $ky += '100%{transform:translateY(0)}'
 $kr += "100%{transform:rotate($(90 * ($xs.Count - 1))deg)}"
 
 $css = @"
-.x{animation:bx ${loop}s linear infinite}
+.t{shape-rendering:crispEdges}
+.x{transform:translateX(-30px);animation:bx ${loop}s linear infinite}
 .y{animation:by ${loop}s linear infinite}
 .r{animation:br ${loop}s linear infinite}
-.x{transform:translateX(-30px)}
 @keyframes bx{$kx}
 @keyframes by{$ky}
 @keyframes br{$kr}
 "@
 $body = "<rect x=`".5`" y=`".5`" width=`"839`" height=`"229`" rx=`"4`" fill=`"$bg`" stroke=`"#333`"/>`n"
 for ($l = 0; $l -lt $word.Length; $l++) {
-    $color = $trio[$l % 3]
-    $lands = @(); for ($i = 0; $i -lt $hits.Count; $i++) { if ($hits[$i] -eq $l) { $lands += ($i + 1) * $hop } }
-    $on = $lands[0]
-    $css += "`n.l$l{fill:$color;animation:c$l ${loop}s linear infinite,d$l ${loop}s linear infinite}"
-    $css += "`n@keyframes c$l{0%,$(Format-Pct $on)%{fill:$off}$(Format-Pct ($on + 0.2))%,93%{fill:$color}97%,100%{fill:$off}}"
+    $glyph = $font[[string]$word[$l]]
+    $masks = @(@(), @(), @())
+    for ($y = 0; $y -lt 20; $y++) {
+        $line = '', '', ''
+        for ($x = 0; $x -lt 14; $x++) {
+            $tone = -1
+            if ($glyph[$y][$x] -eq '#') {
+                $tone = 0
+                if ($y -eq 19 -or $glyph[$y + 1][$x] -ne '#') { $tone = 2 }
+                if ($y -eq 0 -or $glyph[$y - 1][$x] -ne '#') { $tone = 1 }
+            }
+            foreach ($t in 0..2) { $line[$t] += $(if ($t -eq $tone) { '#' } else { '.' }) }
+        }
+        foreach ($t in 0..2) { $masks[$t] += $line[$t] }
+    }
+    $at = @(); for ($i = 0; $i -lt $lands.Count; $i++) { if ($lands[$i][0] -eq $l) { $at += ($i + 1) * $hop } }
     $dip = '0%{transform:translateY(0)}'
-    foreach ($p in $lands) {
+    foreach ($p in $at) {
         $dip += "$(Format-Pct $p)%{transform:translateY(0)}$(Format-Pct ($p + 0.9))%{transform:translateY(6px)}$(Format-Pct ($p + 3))%{transform:translateY(0)}"
     }
-    $css += "`n@keyframes d$l{${dip}100%{transform:translateY(0)}}"
-    $body += "<path class=`"l$l`" d=`"$(Get-PixelPath $font[[string]$word[$l]] ($left + $l * 6 * $cell) $top $cell)`"/>`n"
+    $css += "`n.d$l{animation:d$l ${loop}s linear infinite}@keyframes d$l{${dip}100%{transform:translateY(0)}}"
+    $body += "<g class=`"t d$l`">"
+    foreach ($t in 0..2) {
+        $color = $tones[$l % 3][$t]
+        $css += "`n.l$l$t{fill:$color;animation:c$l$t ${loop}s linear infinite}@keyframes c$l$t{0%,$(Format-Pct $at[0])%{fill:$($dark[$t])}$(Format-Pct ($at[0] + 0.2))%,93%{fill:$color}97%,100%{fill:$($dark[$t])}}"
+        $body += "<path class=`"l$l$t`" d=`"$(Get-PixelPath $masks[$t] ($left + $l * $pitch) $top $cell)`"/>"
+    }
+    $body += "</g>`n"
 }
-$cy = $top - 11
-$body += "<g transform=`"translate(0 $cy)`"><g class=`"x`"><g class=`"y`"><g class=`"r`"><path fill=`"$ink`" d=`"M-11-11h22v22h-22z`"/><path fill=`"$bg`" d=`"M-6-5h4v5h-4zM3-5h4v5h-4z`"/></g></g></g></g>"
+# The cube, 13x13
+$cube = @('.wwwwwwwwwww.', 'wwwwwwwwwwwws', 'wwwwwwwwwwwws', 'wwkkwwwwkkwws', 'wwkkwwwwkkwws', 'wwkkwwwwkkwws', 'wwwwwwwwwwwws', 'wpwwkwwkwwpws', 'wppwwkkwwppws', 'wwwwwwwwwwwws', 'wwwwwwwwwwwws', 'wwwwwwwwwwwws', '.sssssssssss.')
+$face = "<path fill=`"$ink`" d=`"M-11-13h22v2h2v22h-2v2h-22v-2h-2v-22h2z`"/>"
+foreach ($c in @('s', '#a8a8a8'), @('k', $bg), @('p', 'lightpink')) {
+    $face += "<path fill=`"$($c[1])`" d=`"$(Get-PixelPath ($cube | ForEach-Object { ($_ -creplace "[^$($c[0])]", '.').Replace($c[0], '#') }) -13 -13 2)`"/>"
+}
+$body += "<g transform=`"translate(0 $($top - 13))`"><g class=`"x`"><g class=`"y`"><g class=`"r`">$face</g></g></g></g>"
 Save-Svg 'banner.svg' 840 230 'Cassian42' $css $body
 
 # ---------------------------------------------------------------- cards
