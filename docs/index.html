@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel wall</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='white' d='M0 0h8v8h-8z'/%3E%3Cpath fill='%23121212' d='M1 2h2v2h-2zM5 2h2v2h-2zM2 5h1v1h-1zM5 5h1v1h-1zM3 6h2v1h-2z'/%3E%3C/svg%3E">
+<style>
+:root { color-scheme: dark; --ink: #f2f2f2; --dim: #a0a0a0; --line: #333; --panel: #1c1c1c; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #121212; color: var(--ink); font: 15px/1.4 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px; }
+header, footer { width: 100%; max-width: var(--wide, 1100px); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+h1 { font-size: 20px; margin: 0; }
+a { color: var(--dim); text-decoration: none; }
+a:hover { color: var(--ink); text-decoration: underline; }
+#scroll { max-width: 100%; overflow-x: auto; }
+canvas { display: block; cursor: crosshair; outline: none; touch-action: manipulation; }
+footer { min-height: 21px; color: var(--dim); }
+#pop { position: fixed; z-index: 1; width: 266px; padding: 12px; background: var(--panel); border: 1px solid #4a4a4a; border-radius: 4px; }
+#pop[hidden] { display: none; }
+#where { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+#where b { font-size: 16px; }
+#by { color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#colors { display: grid; grid-template-columns: repeat(7, 30px); gap: 5px; }
+#colors button { width: 30px; height: 30px; padding: 0; border: 1px solid #000; border-radius: 2px; cursor: pointer; }
+#colors button[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 1px; }
+#colors .none { background: #121212; border-color: #666; position: relative; }
+#colors .none::after { content: ''; position: absolute; left: 3px; right: 3px; top: calc(50% - 1px); height: 2px; background: tomato; transform: rotate(-45deg); }
+#go { width: 100%; margin-top: 12px; padding: 9px; border: 0; border-radius: 4px; background: var(--ink); color: #121212; font: inherit; font-weight: 600; cursor: pointer; }
+#go:disabled { background: #333; color: #808080; cursor: default; }
+button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid deepskyblue; outline-offset: 2px; }
+@media (max-width: 700px) {
+  body { justify-content: flex-start; padding-bottom: 210px; }
+  #pop { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: auto; border-width: 1px 0 0; border-radius: 0; }
+  #colors { grid-template-columns: repeat(7, 1fr); }
+  #colors button { width: 100%; height: 38px; }
+}
+</style>
+</head>
+<body>
+<header><h1>Pixel wall</h1><a href="https://github.com/Cassian422">Cassian42</a></header>
+<div id="scroll"><canvas id="wall" tabindex="0" role="application" aria-label="Pixel wall. Move with the arrow keys, press Enter to pick a color."></canvas></div>
+<footer><span id="status" role="status"></span></footer>
+<div id="pop" role="dialog" aria-label="Pick a color" hidden>
+  <div id="where"><b id="spot"></b><span id="by"></span></div>
+  <div id="colors"></div>
+  <button id="go" disabled>Place</button>
+</div>
+<script>
+const REPO = 'Cassian422/Cassian422', COLS = 40, ROWS = 16;
+const COLORS = {
+  White: 'white', Gray: 'gray', Red: 'tomato', Orange: 'orange', Yellow: 'gold', Green: 'limegreen', Teal: 'teal',
+  Sky: 'deepskyblue', Blue: 'royalblue', Purple: 'mediumorchid', Pink: 'hotpink', Brown: 'saddlebrown', Eraser: ''
+};
+const $ = id => document.getElementById(id);
+const canvas = $('wall'), ctx = canvas.getContext('2d'), pop = $('pop');
+let pixels = new Map(), cell = 20, axis = 22, hover = null, picked = null, color = null, waiting = null, lastLoad = 0, timer = 0;
+
+const key = p => p.x + ',' + p.y;
+const nameOf = p => String.fromCharCode(64 + p.y) + p.x;
+
+function layout() {
+  const narrow = innerWidth <= 700;
+  const wide = Math.floor((document.documentElement.clientWidth - 32 - axis) / COLS);
+  const high = Math.floor((innerHeight - 130 - axis) / ROWS);
+  cell = narrow ? 20 : Math.max(16, Math.min(wide, high, 40));
+  const w = axis + COLS * cell + 1, h = axis + ROWS * cell + 1, r = devicePixelRatio || 1;
+  canvas.width = Math.round(w * r); canvas.height = Math.round(h * r);
+  canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+  document.documentElement.style.setProperty('--wide', w + 'px');
+  ctx.setTransform(r, 0, 0, r, 0, 0);
+  draw(); movePop();
+}
+
+function square(p, fill) { ctx.fillStyle = fill; ctx.fillRect(axis + (p.x - 1) * cell, axis + (p.y - 1) * cell, cell, cell); }
+
+function draw() {
+  ctx.fillStyle = '#121212'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = '#292929'; ctx.lineWidth = 1; ctx.beginPath();
+  for (let i = 0; i <= COLS; i++) { const x = axis + i * cell + .5; ctx.moveTo(x, axis); ctx.lineTo(x, axis + ROWS * cell); }
+  for (let i = 0; i <= ROWS; i++) { const y = axis + i * cell + .5; ctx.moveTo(axis, y); ctx.lineTo(axis + COLS * cell, y); }
+  ctx.stroke();
+  const mark = picked || hover;
+  ctx.font = '10px "Segoe UI", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (let i = 1; i <= COLS; i++) { ctx.fillStyle = mark && mark.x === i ? '#f2f2f2' : '#808080'; ctx.fillText(i, axis + (i - .5) * cell, axis / 2); }
+  for (let i = 1; i <= ROWS; i++) { ctx.fillStyle = mark && mark.y === i ? '#f2f2f2' : '#808080'; ctx.fillText(String.fromCharCode(64 + i), axis / 2, axis + (i - .5) * cell); }
+  for (const p of pixels.values()) if (COLORS[p.color]) square(p, COLORS[p.color]);
+  if (waiting) square(waiting, COLORS[waiting.color] || '#121212');
+  if (picked && color) square(picked, COLORS[color] || '#121212');
+  if (waiting) ring(waiting, 'deepskyblue');
+  if (mark) ring(mark, 'white');
+}
+
+function ring(p, stroke) {
+  const x = axis + (p.x - 1) * cell, y = axis + (p.y - 1) * cell;
+  ctx.lineWidth = 2; ctx.strokeStyle = '#121212'; ctx.strokeRect(x + 2, y + 2, cell - 4, cell - 4);
+  ctx.strokeStyle = stroke; ctx.strokeRect(x, y, cell, cell);
+}
+
+function at(e) {
+  const b = canvas.getBoundingClientRect();
+  const x = Math.floor((e.clientX - b.left - axis) / cell) + 1, y = Math.floor((e.clientY - b.top - axis) / cell) + 1;
+  return x >= 1 && x <= COLS && y >= 1 && y <= ROWS ? { x, y } : null;
+}
+
+function pick(p) {
+  picked = p; color = null;
+  if (!p) { pop.hidden = true; draw(); return; }
+  const old = pixels.get(key(p));
+  $('spot').textContent = nameOf(p);
+  $('by').textContent = old && COLORS[old.color] ? old.by : '';
+  for (const b of $('colors').children) b.setAttribute('aria-pressed', 'false');
+  $('go').disabled = true;
+  pop.hidden = false;
+  if (innerWidth <= 700) {
+    const s = $('scroll'), x = axis + (p.x - .5) * cell;
+    s.scrollTo({ left: x - s.clientWidth / 2, behavior: 'smooth' });
+  }
+  draw(); movePop();
+}
+
+function movePop() {
+  if (pop.hidden || !picked) return;
+  const b = canvas.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  const x = b.left + axis + (picked.x - .5) * cell, y = b.top + axis + picked.y * cell + 10;
+  pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)) + 'px';
+  pop.style.top = (y + h + 8 > innerHeight ? Math.max(8, y - cell - 20 - h) : y) + 'px';
+}
+
+for (const name of Object.keys(COLORS)) {
+  const b = document.createElement('button');
+  b.title = name; b.setAttribute('aria-label', name); b.setAttribute('aria-pressed', 'false');
+  if (COLORS[name]) b.style.background = COLORS[name]; else b.className = 'none';
+  b.onclick = () => {
+    color = name;
+    for (const o of $('colors').children) o.setAttribute('aria-pressed', String(o === b));
+    $('go').disabled = false; draw();
+  };
+  $('colors').append(b);
+}
+
+$('go').onclick = () => {
+  const p = { ...picked, color, since: Date.now() };
+  const q = new URLSearchParams({ title: `Pixel ${nameOf(p)} ${p.color}`, body: 'Click the green Create button, there is nothing to fill in.' });
+  open(`https://github.com/${REPO}/issues/new?${q}`, '_blank', 'noopener');
+  waiting = p; pick(null);
+  $('status').textContent = `Click Create on GitHub, and ${nameOf(p)} will change here in about a minute.`;
+  clearInterval(timer);
+  timer = setInterval(() => { if (!waiting || Date.now() - waiting.since > 6e5) clearInterval(timer); else if (!document.hidden) load(); }, 20000);
+};
+
+canvas.onpointermove = e => { if (e.pointerType === 'mouse') { hover = at(e); draw(); } };
+canvas.onpointerleave = () => { hover = null; draw(); };
+canvas.onclick = e => { const p = at(e); pick(p && picked && key(p) === key(picked) ? null : p); };
+canvas.onkeydown = e => {
+  const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (step) {
+    const p = picked || hover || { x: 1, y: 1 };
+    hover = { x: Math.max(1, Math.min(COLS, p.x + step[0])), y: Math.max(1, Math.min(ROWS, p.y + step[1])) };
+    if (picked) pick(hover); else draw();
+    e.preventDefault();
+  } else if (e.key === 'Enter' && (picked || hover)) { if (!picked) pick(hover); $('colors').firstChild.focus(); e.preventDefault(); }
+};
+addEventListener('keydown', e => { if (e.key === 'Escape' && picked) { pick(null); canvas.focus(); } });
+addEventListener('pointerdown', e => { if (picked && !pop.contains(e.target) && e.target !== canvas) pick(null); });
+addEventListener('resize', layout);
+addEventListener('scroll', movePop, true);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastLoad > 8000) load(); });
+
+async function load() {
+  lastLoad = Date.now();
+  try {
+    let r = await fetch(`https://api.github.com/repos/${REPO}/contents/place/pixels.csv`, { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+    if (!r.ok) r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/place/pixels.csv`, { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    const next = new Map();
+    for (const line of (await r.text()).split('\n').slice(1)) {
+      const [x, y, c, by, when] = line.split(',');
+      if (x >= 1 && x <= COLS && y >= 1 && y <= ROWS && c in COLORS) next.set(x + ',' + y, { x: +x, y: +y, color: c, by, at: Date.parse(when) });
+    }
+    pixels = next;
+    if (waiting) {
+      const now = pixels.get(key(waiting));
+      if (now && now.color === waiting.color && now.at > waiting.since - 60000) { $('status').textContent = `${nameOf(waiting)} is on the wall.`; waiting = null; }
+    } else $('status').textContent = '';
+    draw();
+  } catch { $('status').textContent = 'The wall could not be loaded. Try again in a few minutes.'; }
+}
+
+layout(); load();
+</script>
+</body>
+</html>

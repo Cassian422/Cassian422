@@ -1,6 +1,6 @@
 # The pixel wall. Runs in GitHub Actions (see .github/workflows/pixel.yml) and on a PC to redraw.
 #   place.ps1                         redraw the wall
-#   place.ps1 -Do issues              place the pixels asked for in the open "pixel" issues
+#   place.ps1 -Do issues              place the pixels asked for in the open issues named "Pixel ..."
 #   place.ps1 -Do remove -Who name    remove every pixel of one person
 #   place.ps1 -Do reset               empty the wall
 param(
@@ -36,11 +36,9 @@ if (Test-Path $csv) {
 function Add-Pixel($issue) {
     $by = [string]$issue.author.login
     if ($by -notmatch '^[A-Za-z0-9-]{1,39}$') { return 'This account cannot place pixels.' }
-    $body = [string]$issue.body
-    $c = [regex]::Match($body, '### Column\s+(\d{1,2})\s'); $r = [regex]::Match($body, '### Row\s+([A-P])\s')
-    $k = [regex]::Match($body, '### Color\s+\S*?\s?(' + ($colors.Keys -join '|') + ')\s*$')
-    if (-not ($c.Success -and $r.Success -and $k.Success)) { return 'I could not read this one. Please use the form, without changing its text.' }
-    $x = [int]$c.Groups[1].Value; $y = [int][char]$r.Groups[1].Value - 64; $color = $k.Groups[1].Value
+    $m = [regex]::Match([string]$issue.title, '^Pixel ([A-P])(\d{1,2}) (' + ($colors.Keys -join '|') + ')\z')
+    if (-not $m.Success) { return 'I could not read this one. Please go through the wall, without changing the title: https://cassian422.github.io/Cassian422/' }
+    $row = $m.Groups[1].Value; $x = [int]$m.Groups[2].Value; $y = [int][char]$row - 64; $color = $m.Groups[3].Value
     if ($x -lt 1 -or $x -gt $columns) { return 'This column does not exist.' }
     if ($by -ne $env:GITHUB_REPOSITORY_OWNER) {
         foreach ($p in $wall.Values) {
@@ -50,20 +48,20 @@ function Add-Pixel($issue) {
     $key = "$x,$y"
     if ($wall.Contains($key)) { $wall.Remove($key) }
     $wall[$key] = @{ x = $x; y = $y; color = $color; by = $by; at = Get-Now }
-    if ($color -eq 'Eraser') { return "Erased $($r.Groups[1].Value)$x." }
-    "Your $($color.ToLower()) pixel is on the wall at $($r.Groups[1].Value)$x."
+    if ($color -eq 'Eraser') { return "Erased $row$x." }
+    "Your $($color.ToLower()) pixel is on the wall at $row$x."
 }
 
 $replies = @()
 if ($Do -eq 'issues') {
     if ($TestFile) { $json = [IO.File]::ReadAllText($TestFile) }
     else {
-        $json = (gh issue list --label pixel --state open --limit 200 --json 'number,author,body') -join "`n"
+        $json = (gh issue list --state open --limit 200 --json 'number,author,title') -join "`n"
         if ($LASTEXITCODE -ne 0) { throw 'Could not list the issues' }
     }
     $list = $json | ConvertFrom-Json
     foreach ($issue in @($list) | Sort-Object { [int]$_.number }) {
-        if (-not $issue) { continue }
+        if (-not $issue -or [string]$issue.title -notlike 'Pixel*') { continue }
         $replies += , @([int]$issue.number, (Add-Pixel $issue))
     }
 }
