@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="56" viewBox="0 0 276 56" role="img" aria-label="Steam: Cassian42">
+<style>
+path{shape-rendering:crispEdges}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="275" height="55" rx="4" fill="#121212" stroke="#333"/>
+<path fill="white" d="M31 18h4v1h-4zM29 19h8v1h-8zM28 20h10v1h-10zM28 21h3v1h-3zM35 21h3v1h-3zM27 22h3v1h-3zM36 22h3v1h-3zM27 23h3v1h-3zM36 23h3v1h-3zM27 24h3v1h-3zM36 24h3v1h-3zM27 25h3v1h-3zM36 25h3v1h-3zM27 26h4v1h-4zM35 26h3v1h-3zM14 27h2v1h-2zM26 27h12v1h-12zM14 28h4v1h-4zM25 28h12v1h-12zM14 29h6v1h-6zM25 29h10v1h-10zM14 30h17v1h-17zM14 31h16v1h-16zM15 32h8v1h-8zM25 32h4v1h-4zM17 33h5v1h-5zM26 33h2v1h-2zM19 34h3v1h-3zM26 34h2v1h-2zM20 35h3v1h-3zM25 35h3v1h-3zM21 36h6v1h-6zM22 37h4v1h-4z"/>
+<path fill="steelblue" d="M24 14h8v1h-8zM22 15h12v1h-12zM20 16h16v1h-16zM19 17h18v1h-18zM18 18h13v1h-13zM35 18h3v1h-3zM17 19h12v1h-12zM37 19h2v1h-2zM16 20h12v1h-12zM38 20h2v1h-2zM16 21h12v1h-12zM31 21h4v1h-4zM38 21h2v1h-2zM15 22h12v1h-12zM30 22h6v1h-6zM39 22h2v1h-2zM15 23h12v1h-12zM30 23h6v1h-6zM39 23h2v1h-2zM14 24h13v1h-13zM30 24h6v1h-6zM39 24h3v1h-3zM14 25h13v1h-13zM30 25h6v1h-6zM39 25h3v1h-3zM14 26h13v1h-13zM31 26h4v1h-4zM38 26h4v1h-4zM16 27h10v1h-10zM38 27h4v1h-4zM18 28h7v1h-7zM37 28h5v1h-5zM20 29h5v1h-5zM35 29h7v1h-7zM31 30h11v1h-11zM30 31h12v1h-12zM23 32h2v1h-2zM29 32h12v1h-12zM15 33h2v1h-2zM22 33h4v1h-4zM28 33h13v1h-13zM16 34h3v1h-3zM22 34h4v1h-4zM28 34h12v1h-12zM16 35h4v1h-4zM23 35h2v1h-2zM28 35h12v1h-12zM17 36h4v1h-4zM27 36h12v1h-12zM18 37h4v1h-4zM26 37h12v1h-12zM19 38h18v1h-18zM20 39h16v1h-16zM22 40h12v1h-12zM24 41h8v1h-8z"/>
+<text font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif"><tspan x="54" y="25" fill="#f2f2f2" font-size="15" font-weight="600">Steam</tspan><tspan x="54" y="42" fill="#a8a8a8" font-size="13">Cassian42</tspan></text>
+</svg>

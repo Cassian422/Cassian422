@@ -3,8 +3,8 @@
 <a href="https://www.youtube.com/@cassian42"><img src="assets/link-youtube.e73d7d36.svg" alt="YouTube: @cassian42" width="276"></a>
 <a href="https://x.com/Cassian42"><img src="assets/link-x.cb6eefa9.svg" alt="X: @Cassian42" width="276"></a>
 <a href="https://www.reddit.com/r/Cassian42/"><img src="assets/link-reddit.6967dcf8.svg" alt="Reddit: r/Cassian42" width="276"></a>
-<a href="https://steamcommunity.com/id/Cassian42/"><img src="assets/link-steam.87380188.svg" alt="Steam: Cassian42" width="276"></a>
-<a href="https://scratch.mit.edu/users/cvdb/"><img src="assets/link-scratch.f9a57126.svg" alt="Scratch: cvdb" width="276"></a>
+<a href="https://steamcommunity.com/id/Cassian42/"><img src="assets/link-steam.990ac8e9.svg" alt="Steam: Cassian42" width="276"></a>
+<a href="https://scratch.mit.edu/users/cvdb/"><img src="assets/link-scratch.17e99171.svg" alt="Scratch: cvdb" width="276"></a>
 <a href="https://www.duolingo.com/profile/Cassian422"><img src="assets/link-duolingo.720226b2.svg" alt="Duolingo: Cassian422" width="276"></a>
 
 ### Favorite projects
