@@ -23,11 +23,9 @@ footer { min-height: 21px; color: var(--dim); }
 #by { color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #colors { display: grid; grid-template-columns: repeat(7, 30px); gap: 5px; }
 #colors button { width: 30px; height: 30px; padding: 0; border: 1px solid #000; border-radius: 2px; cursor: pointer; }
-#colors button[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 1px; }
+#colors button:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
 #colors .none { background: #121212; border-color: #666; position: relative; }
 #colors .none::after { content: ''; position: absolute; left: 3px; right: 3px; top: calc(50% - 1px); height: 2px; background: tomato; transform: rotate(-45deg); }
-#go { width: 100%; margin-top: 12px; padding: 9px; border: 0; border-radius: 4px; background: var(--ink); color: #121212; font: inherit; font-weight: 600; cursor: pointer; }
-#go:disabled { background: #333; color: #808080; cursor: default; }
 button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid deepskyblue; outline-offset: 2px; }
 @media (max-width: 700px) {
   body { justify-content: flex-start; padding-bottom: 210px; }
@@ -44,7 +42,6 @@ button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid
 <div id="pop" role="dialog" aria-label="Pick a color" hidden>
   <div id="where"><b id="spot"></b><span id="by"></span></div>
   <div id="colors"></div>
-  <button id="go" disabled>Place</button>
 </div>
 <script>
 const REPO = 'Cassian422/Cassian422', COLS = 40, ROWS = 16;
@@ -109,8 +106,6 @@ function pick(p) {
   const old = pixels.get(key(p));
   $('spot').textContent = nameOf(p);
   $('by').textContent = old && COLORS[old.color] ? old.by : '';
-  for (const b of $('colors').children) b.setAttribute('aria-pressed', 'false');
-  $('go').disabled = true;
   pop.hidden = false;
   if (innerWidth <= 700) {
     const s = $('scroll'), x = axis + (p.x - .5) * cell;
@@ -129,25 +124,23 @@ function movePop() {
 
 for (const name of Object.keys(COLORS)) {
   const b = document.createElement('button');
-  b.title = name; b.setAttribute('aria-label', name); b.setAttribute('aria-pressed', 'false');
+  b.title = name; b.setAttribute('aria-label', name);
   if (COLORS[name]) b.style.background = COLORS[name]; else b.className = 'none';
-  b.onclick = () => {
-    color = name;
-    for (const o of $('colors').children) o.setAttribute('aria-pressed', String(o === b));
-    $('go').disabled = false; draw();
-  };
+  b.onpointerenter = b.onfocus = () => { color = name; draw(); };
+  b.onpointerleave = b.onblur = () => { color = null; draw(); };
+  b.onclick = () => place(name);
   $('colors').append(b);
 }
 
-$('go').onclick = () => {
-  const p = { ...picked, color, since: Date.now() };
+function place(name) {
+  const p = { ...picked, color: name, since: Date.now() };
   const q = new URLSearchParams({ title: `Pixel ${nameOf(p)} ${p.color}`, body: 'Click the green Create button, there is nothing to fill in.' });
   open(`https://github.com/${REPO}/issues/new?${q}`, '_blank', 'noopener');
   waiting = p; pick(null);
   $('status').textContent = `Click Create on GitHub, and ${nameOf(p)} will change here in about a minute.`;
   clearInterval(timer);
   timer = setInterval(() => { if (!waiting || Date.now() - waiting.since > 6e5) clearInterval(timer); else if (!document.hidden) load(); }, 20000);
-};
+}
 
 canvas.onpointermove = e => { if (e.pointerType === 'mouse') { hover = at(e); draw(); } };
 canvas.onpointerleave = () => { hover = null; draw(); };
