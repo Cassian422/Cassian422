@@ -17,4 +17,4 @@
 
 Click the wall to place a pixel.
 
-<a href="https://cassian422.github.io/Cassian422/"><img src="assets/wall.52a5c657.svg" alt="Pixel wall: click to place a pixel" width="840"></a>
+<a href="https://cassian422.github.io/Cassian422/"><img src="assets/wall.26463823.svg" alt="Pixel wall: click to place a pixel" width="840"></a>
