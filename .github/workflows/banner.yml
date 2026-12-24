@@ -1,23 +1,27 @@
-name: Banner
+name: Banner and aquarium
 
-# Rolls the dice of the banner and picks the holiday of the day.
+# Rolls the dice of the banner, picks the holiday of the day and fills the aquarium.
 # The images go to the branch "banner", which only ever holds one commit, so that main stays clean.
 on:
   schedule:
     - cron: '7,37 * * * *'
   push:
     branches: [main]
-    paths: ['assets/banner*', 'place/dice.ps1', 'place/holiday.ps1', 'place/calendar.json', '.github/workflows/banner.yml']
+    paths: ['assets/banner*', 'assets/aquarium*', 'place/dice.ps1', 'place/fish.ps1', 'place/holiday.ps1', 'place/calendar.json', '.github/workflows/banner.yml']
+  issues:
+    types: [opened]
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: banner
 
 jobs:
-  dice:
+  draw:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'Fish')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -30,6 +34,7 @@ jobs:
         run: |
           $out = Join-Path $env:RUNNER_TEMP 'banner'
           ./place/dice.ps1 -Out $out
+          ./place/fish.ps1 -Out $out
           Set-Location $out
           git init -q -b banner
           git config user.name 'github-actions[bot]'
@@ -37,4 +42,6 @@ jobs:
           git add -A
           git commit -q -m 'Roll the dice'
           git push -q -f "https://x-access-token:$env:GH_TOKEN@github.com/$env:GITHUB_REPOSITORY.git" banner
-          if ($LASTEXITCODE -ne 0) { throw 'Could not push the banner' }
+          if ($LASTEXITCODE -ne 0) { throw 'Could not push the images' }
+          Set-Location $env:GITHUB_WORKSPACE
+          ./place/fish.ps1 -Answer

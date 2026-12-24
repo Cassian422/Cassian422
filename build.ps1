@@ -216,6 +216,8 @@ Save-Svg 'count.svg' 400 120 'reply-token-count: how many tokens Claude wrote, o
 . (Join-Path $PSScriptRoot 'cards.ps1')
 . (Join-Path $PSScriptRoot 'links.ps1')
 
+. (Join-Path $PSScriptRoot 'aquarium.ps1')
+
 # Put a hash of each image in its file name: GitHub's image server keeps old copies for 5 minutes and ignores ?v=
 $readme = Join-Path $PSScriptRoot 'README.md'
 $text = [IO.File]::ReadAllText($readme)
