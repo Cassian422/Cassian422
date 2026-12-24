@@ -17,7 +17,7 @@
 
 Click the aquarium to add your fish.
 
-<a href="https://cassian422.github.io/Cassian422/aquarium.html"><img src="https://raw.githubusercontent.com/Cassian422/Cassian422/banner/aquarium.svg" title="Who is your fish? 1 out of 42 is legendary" alt="Aquarium: click to add your fish" width="840"></a>
+<a href="https://cassian422.github.io/Cassian422/aquarium.html"><img src="assets/fish.214698f4.svg" title="Who is your fish? 1 out of 42 is legendary" alt="Aquarium: click to add your fish" width="840"></a>
 
 ### Pixel wall
 
