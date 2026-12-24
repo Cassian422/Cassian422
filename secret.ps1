@@ -1,12 +1,12 @@
 # The secret of the banner. Loaded by build.ps1 inside the banner section.
-# The normal show runs twice (15 s), then this one runs for 15 s, and so on.
-$total = 30; $start = $loop * 2
+# Once every 2 minutes: the normal show runs ten times (75 s), then this one runs for 15 s, then the normal one again.
+$total = 120; $start = $loop * 10
 function Get-Time([double]$s) { "$(Format-Pct (($start + $s) / $total * 100))%" }
 
 $css += @"
 
-.main{animation:sm ${total}s step-end infinite}@keyframes sm{0%{opacity:1}50%{opacity:0}}
-.secret{opacity:0;animation:ss ${total}s step-end infinite}@keyframes ss{0%{opacity:0}50%{opacity:1}}
+.main{animation:sm ${total}s step-end infinite}@keyframes sm{0%{opacity:1}$(Get-Time 0){opacity:0}$(Get-Time 15){opacity:1}}
+.secret{opacity:0;animation:ss ${total}s step-end infinite}@keyframes ss{0%{opacity:0}$(Get-Time 0){opacity:1}$(Get-Time 15){opacity:0}}
 "@
 $secret = ''
 

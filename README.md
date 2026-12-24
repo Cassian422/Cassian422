@@ -1,4 +1,4 @@
-<img src="assets/banner-christmas.46f5053e.svg" alt="Cassian42" width="840">
+<img src="assets/banner-christmas.f83e8049.svg" alt="Cassian42" width="840">
 
 <a href="https://www.youtube.com/@cassian42"><img src="assets/link-youtube.e73d7d36.svg" alt="YouTube: @cassian42" width="276"></a>
 <a href="https://x.com/Cassian42"><img src="assets/link-x.cb6eefa9.svg" alt="X: @Cassian42" width="276"></a>

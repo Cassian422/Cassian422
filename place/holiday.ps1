@@ -29,7 +29,15 @@ function Get-Holiday([DateTime]$day = (Get-Today)) {
         }
         elseif ([string]::CompareOrdinal($now, $h.from) -ge 0 -or [string]::CompareOrdinal($now, $h.to) -le 0) { return $h.name }
     }
+    if (Test-Lucky $day) { return 'rare' }
     ''
+}
+
+# One day out of 42, drawn from the date, so that every run of the same day agrees
+function Test-Lucky([DateTime]$day) {
+    $sha = [Security.Cryptography.SHA256]::Create()
+    $draw = $sha.ComputeHash([Text.Encoding]::UTF8.GetBytes("Cassian42 $($day.ToString('yyyy-MM-dd', [Globalization.CultureInfo]::InvariantCulture))"))
+    ([int]$draw[0] * 65536 + [int]$draw[1] * 256 + [int]$draw[2]) % 42 -eq 0
 }
 
 # Put the banner of the day in the README

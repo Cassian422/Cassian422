@@ -87,9 +87,10 @@ $kx += '100%{transform:translateX(870px)}'
 $ky += '100%{transform:translateY(0)}'
 $kr += "100%{transform:rotate($(90 * ($xs.Count - 1))deg)}"
 
-# The usual banner, then one per holiday
+# The usual banner, the legendary one, then one per holiday
 . (Join-Path $PSScriptRoot 'party.ps1')
-foreach ($party in @($null) + $parties) {
+foreach ($kind in @('usual', 'rare') + $parties) {
+$party = if ($kind -is [hashtable]) { $kind } else { $null }
 $tones = if ($party) { $party.tones } else { $usual }
 $css = @"
 .t{shape-rendering:crispEdges}
@@ -144,12 +145,12 @@ foreach ($c in @('s', '#bd7a00'), @('k', $bg), @('p', 'tomato')) {
 }
 if ($party) { $face += -join (Get-Sprite $pics[$party.hat] -13 (-13 - 2 * (Get-Rows $party.hat)) 2) }
 $body += "<g transform=`"translate(0 $($top - 13))`"><g class=`"x`"><g class=`"y`"><g class=`"r`">$face</g></g></g></g>"
-. (Join-Path $PSScriptRoot 'secret.ps1')
+. (Join-Path $PSScriptRoot $(if ($kind -eq 'rare') { 'rare.ps1' } else { 'secret.ps1' }))
 if ($party) {
     $css, $body = Get-PartyBanner $party $css $body
     Save-Svg "banner-$($party.name).svg" 840 $tall 'Cassian42' $css $body
 }
-else { Save-Svg 'banner.svg' 840 230 'Cassian42' $css $body }
+else { Save-Svg $(if ($kind -eq 'rare') { 'banner-rare.svg' } else { 'banner.svg' }) 840 230 'Cassian42' $css $body }
 }
 
 # ---------------------------------------------------------------- cards
