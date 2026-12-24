@@ -19,7 +19,7 @@ a:hover { color: var(--ink); text-decoration: underline; }
 #tank .who .grow { transition: transform .15s; }
 #tank .who.on .grow { transform: scale(1.5); }
 #tank .who.on .go, #tank .who.on .bob, #tank .who.on .turn { animation-play-state: paused; }
-#tank .who.on text { fill: gold; }
+#tank .who.on text { visibility: hidden; }
 #add { padding: 9px 16px; border-radius: 4px; background: orange; color: #121212; font-weight: 600; }
 #add:hover { background: gold; color: #121212; text-decoration: none; }
 #card { position: fixed; z-index: 1; padding: 8px 12px; background: #1c1c1c; border: 1px solid #4a4a4a; border-radius: 4px; pointer-events: none; white-space: nowrap; }
@@ -50,14 +50,14 @@ function show(fish) {
   if (!fish) return;
   fish.classList.add('on');
   const [name, login, kind] = card.children, rank = fish.dataset.rank;
-  name.textContent = fish.dataset.shown;
+  name.textContent = fish.dataset.shown || fish.querySelector('text').textContent;
   login.textContent = fish.dataset.name && '@' + fish.dataset.name;
   kind.textContent = fish.dataset.kind + (RANKS[rank] ? ' · ' + RANKS[rank] : '');
   kind.className = rank;
   const b = fish.querySelector('.grow').getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;
-  const x = b.left + b.width / 2 - w / 2, y = b.top - h - 22;
+  const x = b.left + b.width / 2 - w / 2, grown = b.height / 4, y = b.top - grown - h - 8;
   card.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + 'px';
-  card.style.top = (y < 8 ? b.bottom + 34 : y) + 'px';
+  card.style.top = (y < 8 ? b.bottom + grown + 8 : y) + 'px';
 }
 
 async function load() {

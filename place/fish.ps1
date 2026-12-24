@@ -80,17 +80,18 @@ $lanes = [math]::Max(1, $people.Count); $i = 0
 # Spread over the height, in an order that depends on the names
 $school = foreach ($name in $people | Sort-Object { (Get-Kind $_).bytes[7] }, { $_ }) {
     $k = Get-Kind $name; $b = $k.bytes; $tall = [int]($half[$k.shape] * $k.size)
-    $y = [int](48 + $tall / 2 + (($i * 7) % $lanes + 0.5) / $lanes * (232 - 48 - $tall)); $i++
+    $top = $tall + $(if ($k.shape -eq 'diver') { 15 } else { 0 })  # the snorkel sticks out
+    $y = [int](48 + $top + (($i * 7) % $lanes + 0.5) / $lanes * (197 - $tall - $top)); $i++
     $label = [Security.SecurityElement]::Escape($shown[$name])
     $edge = [math]::Max(46, $shown[$name].Length * 4)
     $from = $edge + $b[8]; $to = 840 - $edge - $b[9]
     $time = 22 + $b[10] % 26; $late = [math]::Round($b[11] / 255 * $time, 1).ToString($inv)
     $scale = $k.size.ToString($inv)
     $wide = [int](66 * $k.size)
-    "<g class=`"who`" data-name=`"$name`" data-shown=`"$label`" data-kind=`"$($called[$k.shape])`" data-rank=`"$($k.rank)`" transform=`"translate(0 $y)`" style=`"--a:${from}px;--b:${to}px;--t:${time}s;--d:-${late}s;--m:$($k.main);--s:$($k.shade);--l:$($k.second)`"><g class=`"go`"><g class=`"bob`"><rect x=`"-$($wide / 2)`" y=`"-$tall`" width=`"$wide`" height=`"$($tall * 2 + 16)`" fill=`"none`" pointer-events=`"all`"/><g class=`"turn t`"><g class=`"grow`"><use href=`"#$($k.shape)`" transform=`"scale($scale)`"/></g></g>$(if ($k.rank -eq 'legendary') { '<use href="#shine"/>' })<text y=`"$($tall + 13)`">$label</text></g></g></g>"
+    "<g class=`"who`" data-name=`"$name`" data-shown=`"$label`" data-kind=`"$($called[$k.shape])`" data-rank=`"$($k.rank)`" transform=`"translate(0 $y)`" style=`"--a:${from}px;--b:${to}px;--t:${time}s;--d:-${late}s;--m:$($k.main);--s:$($k.shade);--l:$($k.second)`"><g class=`"go`"><g class=`"bob`"><rect x=`"-$($wide / 2)`" y=`"-$($top + 16)`" width=`"$wide`" height=`"$($tall + $top + 16)`" fill=`"none`" pointer-events=`"all`"/><g class=`"turn t`"><g class=`"grow`"><use href=`"#$($k.shape)`" transform=`"scale($scale)`"/></g></g>$(if ($k.rank -eq 'legendary') { '<use href="#shine"/>' })<text y=`"-$($top + 5)`">$label</text></g></g></g>"
 }
 # Claude drew all this, so it lives there too: on the sand, in front of the others
-$school = @($school) + '<g class="who" data-name="" data-shown="Claude" data-kind="built this aquarium" data-rank="owner" data-url="https://claude.com/claude-code" transform="translate(0 243)" style="--a:70px;--b:770px;--t:58s;--d:-9s"><g class="go"><rect x="-33" y="-20" width="66" height="50" fill="none" pointer-events="all"/><g class="turn t"><g class="grow"><use href="#claude"/></g></g><text y="28">Claude</text></g></g>'
+$school = @($school) + '<g class="who" data-name="" data-shown="Claude" data-kind="built this aquarium" data-rank="owner" data-url="https://claude.com/claude-code" transform="translate(0 243)" style="--a:70px;--b:770px;--t:58s;--d:-9s"><g class="go"><rect x="-33" y="-34" width="66" height="50" fill="none" pointer-events="all"/><g class="turn t"><g class="grow"><use href="#claude"/></g></g><text y="-20">Claude</text></g></g>'
 $file = Get-ChildItem (Join-Path (Split-Path $PSScriptRoot) 'assets') -Filter 'aquarium.*.svg' | Select-Object -First 1
 $svg = [IO.File]::ReadAllText($file.FullName)
 if (-not $svg.Contains('<!--fish-->')) { throw 'No place for the fish' }
