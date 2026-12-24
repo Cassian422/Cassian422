@@ -17,7 +17,8 @@ a:hover { color: var(--ink); text-decoration: underline; }
 canvas { display: block; cursor: crosshair; outline: none; touch-action: manipulation; }
 footer { min-height: 21px; color: var(--dim); }
 #pop { position: fixed; z-index: 1; width: 266px; padding: 12px; background: var(--panel); border: 1px solid #4a4a4a; border-radius: 4px; }
-#pop[hidden] { display: none; }
+#pop[hidden], #tip[hidden] { display: none; }
+#tip { position: fixed; z-index: 1; padding: 4px 9px; background: var(--panel); border: 1px solid #4a4a4a; border-radius: 4px; pointer-events: none; white-space: nowrap; }
 #where { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 #where b { font-size: 16px; }
 #by { color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -43,6 +44,7 @@ button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid
   <div id="where"><b id="spot"></b><span id="by"></span></div>
   <div id="colors"></div>
 </div>
+<div id="tip" hidden></div>
 <script>
 const REPO = 'Cassian422/Cassian422', COLS = 40, ROWS = 16;
 const COLORS = {
@@ -105,7 +107,7 @@ function at(e) {
 }
 
 function pick(p) {
-  picked = p; color = null;
+  picked = p; color = null; tip();
   if (!p) { pop.hidden = true; draw(); return; }
   const old = pixels.get(key(p));
   $('spot').textContent = nameOf(p);
@@ -144,8 +146,17 @@ function place(name) {
   $('status').textContent = `Click Create on GitHub, and ${nameOf(p)} will change here in about a minute.`;
 }
 
-canvas.onpointermove = e => { if (e.pointerType === 'mouse') { hover = at(e); draw(); } };
-canvas.onpointerleave = () => { hover = null; draw(); };
+// Who placed the pixel under the mouse
+function tip() {
+  const old = hover && !picked && pixels.get(key(hover)), t = $('tip');
+  t.hidden = !(old && COLORS[old.color]);
+  if (t.hidden) return;
+  t.textContent = old.by;
+  const b = canvas.getBoundingClientRect(), x = b.left + axis + (hover.x - .5) * cell - t.offsetWidth / 2, y = b.top + axis + (hover.y - 1) * cell - t.offsetHeight - 6;
+  t.style.left = Math.max(8, Math.min(innerWidth - t.offsetWidth - 8, x)) + 'px'; t.style.top = y + 'px';
+}
+canvas.onpointermove = e => { if (e.pointerType === 'mouse') { hover = at(e); draw(); tip(); } };
+canvas.onpointerleave = () => { hover = null; draw(); tip(); };
 canvas.onclick = e => { const p = at(e); pick(p && picked && key(p) === key(picked) ? null : p); };
 canvas.onkeydown = e => {
   const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
@@ -158,7 +169,7 @@ canvas.onkeydown = e => {
 };
 addEventListener('keydown', e => { if (e.key === 'Escape' && picked) { pick(null); canvas.focus(); } });
 addEventListener('pointerdown', e => { if (picked && !pop.contains(e.target) && e.target !== canvas) pick(null); });
-addEventListener('resize', layout);
+addEventListener('resize', () => { layout(); tip(); });
 addEventListener('scroll', movePop, true);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastLoad > 3000) load(); });
 

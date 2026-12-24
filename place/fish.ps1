@@ -14,6 +14,8 @@ $inks = @(@('tomato', '#c23a22'), @('orange', '#c76a00'), @('gold', '#c99700'), 
     @('hotpink', '#c2386f'), @('mediumaquamarine', '#3f8f74'), @('white', 'silver'), @('mediumslateblue', '#4a3fa8'))
 $half = @{ clown = 14; angel = 20; tang = 14; long = 11; tetra = 8; veil = 14; puffer = 17; turtle = 12; jelly = 18; angler = 18; shark = 17; diver = 20 }
 
+$called = @{ clown = 'clownfish'; angel = 'angelfish'; tang = 'surgeonfish'; long = 'barracuda'; tetra = 'tetra'; veil = 'goldfish'; puffer = 'pufferfish'; turtle = 'turtle'; jelly = 'jellyfish'; angler = 'anglerfish'; shark = 'golden shark'; diver = 'diver' }
+
 # Drawn from the name: a surprise the first time, then always the same fish
 function Get-Kind([string]$name) {
     $b = [Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes("fish $($name.ToLowerInvariant())"))
@@ -41,7 +43,6 @@ function Get-People {
 }
 
 if ($Answer) {
-    $called = @{ clown = 'clownfish'; angel = 'angelfish'; tang = 'surgeonfish'; long = 'barracuda'; tetra = 'tetra'; veil = 'goldfish'; puffer = 'pufferfish'; turtle = 'turtle'; jelly = 'jellyfish'; angler = 'anglerfish'; shark = 'golden shark'; diver = 'diver' }
     $luck = @{ common = ''; rare = ' **Rare: 1 out of 5.**'; legendary = ' **LEGENDARY: 1 out of 42!**'; owner = '' }
     $open = gh issue list --state open --limit 200 --json number,author,title
     if ($LASTEXITCODE -ne 0) { throw 'Could not list the issues' }
@@ -66,7 +67,8 @@ $school = foreach ($name in $people | Sort-Object { (Get-Kind $_).bytes[7] }, { 
     $from = $edge + $b[8]; $to = 840 - $edge - $b[9]
     $time = 22 + $b[10] % 26; $late = [math]::Round($b[11] / 255 * $time, 1).ToString($inv)
     $scale = $k.size.ToString($inv)
-    "<g transform=`"translate(0 $y)`" style=`"--a:${from}px;--b:${to}px;--t:${time}s;--d:-${late}s;--m:$($k.main);--s:$($k.shade);--l:$($k.second)`"><g class=`"go`"><g class=`"bob`"><g class=`"turn t`"><use href=`"#$($k.shape)`" transform=`"scale($scale)`"/></g>$(if ($k.rank -eq 'legendary') { '<use href="#shine"/>' })<text y=`"$($tall + 13)`">$name</text></g></g></g>"
+    $wide = [int](66 * $k.size)
+    "<g class=`"who`" data-name=`"$name`" data-kind=`"$($called[$k.shape])`" data-rank=`"$($k.rank)`" transform=`"translate(0 $y)`" style=`"--a:${from}px;--b:${to}px;--t:${time}s;--d:-${late}s;--m:$($k.main);--s:$($k.shade);--l:$($k.second)`"><g class=`"go`"><g class=`"bob`"><rect x=`"-$($wide / 2)`" y=`"-$tall`" width=`"$wide`" height=`"$($tall * 2 + 16)`" fill=`"none`" pointer-events=`"all`"/><g class=`"turn t`"><g class=`"grow`"><use href=`"#$($k.shape)`" transform=`"scale($scale)`"/></g></g>$(if ($k.rank -eq 'legendary') { '<use href="#shine"/>' })<text y=`"$($tall + 13)`">$name</text></g></g></g>"
 }
 $file = Get-ChildItem (Join-Path (Split-Path $PSScriptRoot) 'assets') -Filter 'aquarium.*.svg' | Select-Object -First 1
 $svg = [IO.File]::ReadAllText($file.FullName)

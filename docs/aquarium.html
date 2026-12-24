@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aquarium</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 7' shape-rendering='crispEdges'%3E%3Cpath fill='orange' d='M0 1h1v5h-1zM1 2h1v3h-1zM2 2h1v3h-1zM3 1h4v5h-4zM7 2h1v3h-1zM8 3h1v1h-1z'/%3E%3Cpath fill='%23121212' d='M6 2h1v1h-1z'/%3E%3C/svg%3E">
+<style>
+:root { color-scheme: dark; --ink: #f2f2f2; --dim: #a0a0a0; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #121212; color: var(--ink); font: 15px/1.4 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px; }
+header, footer { width: 100%; max-width: 1500px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+h1 { font-size: 20px; margin: 0; }
+a { color: var(--dim); text-decoration: none; }
+a:hover { color: var(--ink); text-decoration: underline; }
+#tank { width: 100%; max-width: 1500px; overflow-x: auto; }
+#tank svg { display: block; width: 100%; min-width: 760px; height: auto; }
+#tank .who { cursor: pointer; outline: none; }
+#tank .who .grow { transition: transform .15s; }
+#tank .who.on .grow { transform: scale(1.5); }
+#tank .who.on .go, #tank .who.on .bob, #tank .who.on .turn { animation-play-state: paused; }
+#tank .who.on text { fill: gold; }
+#add { padding: 9px 16px; border-radius: 4px; background: orange; color: #121212; font-weight: 600; }
+#add:hover { background: gold; color: #121212; text-decoration: none; }
+#card { position: fixed; z-index: 1; padding: 8px 12px; background: #1c1c1c; border: 1px solid #4a4a4a; border-radius: 4px; pointer-events: none; white-space: nowrap; }
+#card[hidden] { display: none; }
+#card b { display: block; }
+#card span { color: var(--dim); }
+#card .rare { color: deepskyblue; }
+#card .legendary { color: gold; }
+a:focus-visible { outline: 2px solid deepskyblue; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header><h1>Aquarium</h1><a href="https://github.com/Cassian422">Cassian42</a></header>
+<div id="tank"></div>
+<footer><span id="status" role="status"></span><a id="add" target="_blank" rel="noopener" href="https://github.com/Cassian422/Cassian422/issues/new?title=Fish&amp;body=Click%20the%20green%20Create%20button%2C%20there%20is%20nothing%20to%20fill%20in.">Add my fish</a></footer>
+<div id="card" role="status" hidden><b></b><span></span></div>
+<script>
+const $ = id => document.getElementById(id), card = $('card');
+const RANKS = { common: '', rare: 'Rare, 1 out of 5', legendary: 'Legendary, 1 out of 42', owner: '' };
+let on = null, last = '';
+
+function show(fish) {
+  if (on === fish) return;
+  if (on) on.classList.remove('on');
+  on = fish;
+  card.hidden = !fish;
+  if (!fish) return;
+  fish.classList.add('on');
+  const [name, kind] = card.children, rank = fish.dataset.rank;
+  name.textContent = fish.dataset.name;
+  kind.textContent = fish.dataset.kind + (RANKS[rank] ? ' · ' + RANKS[rank] : '');
+  kind.className = rank;
+  const b = fish.querySelector('.grow').getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;
+  const x = b.left + b.width / 2 - w / 2, y = b.top - h - 22;
+  card.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + 'px';
+  card.style.top = (y < 8 ? b.bottom + 34 : y) + 'px';
+}
+
+async function load() {
+  try {
+    const r = await fetch('https://raw.githubusercontent.com/Cassian422/Cassian422/banner/aquarium.svg', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    const text = await r.text();
+    if (text === last) return;
+    const svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
+    if (svg.nodeName !== 'svg') throw new Error('not a drawing');
+    show(null); last = text;
+    $('tank').replaceChildren(document.importNode(svg, true));
+    for (const f of $('tank').querySelectorAll('.who')) {
+      f.setAttribute('tabindex', '0');
+      f.onpointerenter = f.onfocus = () => show(f);
+      f.onpointerleave = f.onblur = () => show(null);
+      f.onclick = () => open('https://github.com/' + encodeURIComponent(f.dataset.name), '_blank', 'noopener');
+    }
+    $('status').textContent = '';
+  } catch { if (!last) $('status').textContent = 'The aquarium could not be loaded. Try again in a few minutes.'; }
+}
+load();
+setInterval(() => { if (!document.hidden && !on) load(); }, 60000);
+</script>
+</body>
+</html>
