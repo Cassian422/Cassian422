@@ -24,7 +24,8 @@ a:hover { color: var(--ink); text-decoration: underline; }
 #add:hover { background: gold; color: #121212; text-decoration: none; }
 #card { position: fixed; z-index: 1; padding: 8px 12px; background: #1c1c1c; border: 1px solid #4a4a4a; border-radius: 4px; pointer-events: none; white-space: nowrap; }
 #card[hidden] { display: none; }
-#card b { display: block; }
+#card b, #card span { display: block; }
+#card span:empty { display: none; }
 #card span { color: var(--dim); }
 #card .rare { color: deepskyblue; }
 #card .legendary { color: gold; }
@@ -35,7 +36,7 @@ a:focus-visible { outline: 2px solid deepskyblue; outline-offset: 2px; }
 <header><h1>Aquarium</h1><a href="https://github.com/Cassian422">Cassian42</a></header>
 <div id="tank"></div>
 <footer><span id="status" role="status"></span><a id="add" target="_blank" rel="noopener" href="https://github.com/Cassian422/Cassian422/issues/new?title=Fish&amp;body=Click%20the%20green%20Create%20button%2C%20there%20is%20nothing%20to%20fill%20in.">Add my fish</a></footer>
-<div id="card" role="status" hidden><b></b><span></span></div>
+<div id="card" role="status" hidden><b></b><span></span><span></span></div>
 <script>
 const $ = id => document.getElementById(id), card = $('card');
 const RANKS = { common: '', rare: 'Rare, 1 out of 5', legendary: 'Legendary, 1 out of 42', owner: '' };
@@ -48,8 +49,9 @@ function show(fish) {
   card.hidden = !fish;
   if (!fish) return;
   fish.classList.add('on');
-  const [name, kind] = card.children, rank = fish.dataset.rank;
-  name.textContent = fish.dataset.name;
+  const [name, login, kind] = card.children, rank = fish.dataset.rank;
+  name.textContent = fish.dataset.shown;
+  login.textContent = fish.dataset.name && '@' + fish.dataset.name;
   kind.textContent = fish.dataset.kind + (RANKS[rank] ? ' · ' + RANKS[rank] : '');
   kind.className = rank;
   const b = fish.querySelector('.grow').getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;

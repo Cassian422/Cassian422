@@ -1,7 +1,7 @@
 # Fills the aquarium. One fish for each person who follows Cassian422, starred this repository, placed a pixel or asked for a fish.
 # (GitHub tells nobody who looks at a profile, so those who only look have no fish.)
 #   fish.ps1 -Out folder                    writes aquarium.svg
-#   fish.ps1 -Out folder -Names a,b,c       same with made-up people, GitHub is not asked
+#   fish.ps1 -Out folder -Names a,b=Bob     same with made-up people, GitHub is not asked
 #   fish.ps1 -Answer                        replies to the open issues named "Fish" and closes them
 param([string]$Out, [string[]]$Names, [switch]$Answer)
 $ErrorActionPreference = 'Stop'
@@ -54,8 +54,26 @@ if ($Answer) {
     return
 }
 
+# The name people chose to show. They can write anything there: no odd characters, 20 at most, and never read as code
+function Get-Shown([string]$login, [string]$typed) {
+    $clean = ([string]$typed -replace '[\p{Cc}\p{Cf}\p{Co}\p{Cn}]', '' -replace '(\p{M}{2})\p{M}+', '$1' -replace '\s+', ' ').Trim()
+    if (-not $clean) { return $login }
+    $letters = New-Object Globalization.StringInfo $clean
+    if ($letters.LengthInTextElements -gt 20) { $clean = $letters.SubstringByTextElements(0, 19).Trim() + [char]0x2026 }
+    $clean
+}
+$shown = @{}
+if ($Names) { $Names = foreach ($n in $Names) { $login, $typed = $n -split '=', 2; $shown[$login] = Get-Shown $login $typed; $login } }
+
 $people = @(if ($Names) { $Names } else { Get-People })
 if ($people.Count -gt $most) { $people = @($owner) + @($people | Where-Object { $_ -ne $owner } | Get-Random -Count ($most - 1)) }
+
+if (-not $Names) {
+    foreach ($login in $people) {
+        $typed = (gh api "users/$login" --jq '.name // empty') -join ' '
+        $shown[$login] = Get-Shown $login $(if ($LASTEXITCODE -eq 0) { $typed })
+    }
+}
 
 $inv = [Globalization.CultureInfo]::InvariantCulture
 $lanes = [math]::Max(1, $people.Count); $i = 0
@@ -63,15 +81,16 @@ $lanes = [math]::Max(1, $people.Count); $i = 0
 $school = foreach ($name in $people | Sort-Object { (Get-Kind $_).bytes[7] }, { $_ }) {
     $k = Get-Kind $name; $b = $k.bytes; $tall = [int]($half[$k.shape] * $k.size)
     $y = [int](48 + $tall / 2 + (($i * 7) % $lanes + 0.5) / $lanes * (232 - 48 - $tall)); $i++
-    $edge = [math]::Max(46, $name.Length * 4)
+    $label = [Security.SecurityElement]::Escape($shown[$name])
+    $edge = [math]::Max(46, $shown[$name].Length * 4)
     $from = $edge + $b[8]; $to = 840 - $edge - $b[9]
     $time = 22 + $b[10] % 26; $late = [math]::Round($b[11] / 255 * $time, 1).ToString($inv)
     $scale = $k.size.ToString($inv)
     $wide = [int](66 * $k.size)
-    "<g class=`"who`" data-name=`"$name`" data-kind=`"$($called[$k.shape])`" data-rank=`"$($k.rank)`" transform=`"translate(0 $y)`" style=`"--a:${from}px;--b:${to}px;--t:${time}s;--d:-${late}s;--m:$($k.main);--s:$($k.shade);--l:$($k.second)`"><g class=`"go`"><g class=`"bob`"><rect x=`"-$($wide / 2)`" y=`"-$tall`" width=`"$wide`" height=`"$($tall * 2 + 16)`" fill=`"none`" pointer-events=`"all`"/><g class=`"turn t`"><g class=`"grow`"><use href=`"#$($k.shape)`" transform=`"scale($scale)`"/></g></g>$(if ($k.rank -eq 'legendary') { '<use href="#shine"/>' })<text y=`"$($tall + 13)`">$name</text></g></g></g>"
+    "<g class=`"who`" data-name=`"$name`" data-shown=`"$label`" data-kind=`"$($called[$k.shape])`" data-rank=`"$($k.rank)`" transform=`"translate(0 $y)`" style=`"--a:${from}px;--b:${to}px;--t:${time}s;--d:-${late}s;--m:$($k.main);--s:$($k.shade);--l:$($k.second)`"><g class=`"go`"><g class=`"bob`"><rect x=`"-$($wide / 2)`" y=`"-$tall`" width=`"$wide`" height=`"$($tall * 2 + 16)`" fill=`"none`" pointer-events=`"all`"/><g class=`"turn t`"><g class=`"grow`"><use href=`"#$($k.shape)`" transform=`"scale($scale)`"/></g></g>$(if ($k.rank -eq 'legendary') { '<use href="#shine"/>' })<text y=`"$($tall + 13)`">$label</text></g></g></g>"
 }
 # Claude drew all this, so it lives there too: on the sand, in front of the others
-$school = @($school) + '<g class="who" data-name="Claude" data-kind="built this aquarium" data-rank="owner" data-url="https://claude.com/claude-code" transform="translate(0 243)" style="--a:70px;--b:770px;--t:58s;--d:-9s"><g class="go"><rect x="-33" y="-20" width="66" height="50" fill="none" pointer-events="all"/><g class="turn t"><g class="grow"><use href="#claude"/></g></g><text y="28">Claude</text></g></g>'
+$school = @($school) + '<g class="who" data-name="" data-shown="Claude" data-kind="built this aquarium" data-rank="owner" data-url="https://claude.com/claude-code" transform="translate(0 243)" style="--a:70px;--b:770px;--t:58s;--d:-9s"><g class="go"><rect x="-33" y="-20" width="66" height="50" fill="none" pointer-events="all"/><g class="turn t"><g class="grow"><use href="#claude"/></g></g><text y="28">Claude</text></g></g>'
 $file = Get-ChildItem (Join-Path (Split-Path $PSScriptRoot) 'assets') -Filter 'aquarium.*.svg' | Select-Object -First 1
 $svg = [IO.File]::ReadAllText($file.FullName)
 if (-not $svg.Contains('<!--fish-->')) { throw 'No place for the fish' }
