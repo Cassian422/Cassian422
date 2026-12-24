@@ -188,4 +188,13 @@ Save-Svg 'count.svg' 400 120 'reply-token-count: how many tokens Claude wrote, o
 . (Join-Path $PSScriptRoot 'cards.ps1')
 . (Join-Path $PSScriptRoot 'links.ps1')
 
+# Put a hash of each image in its README address, so browsers never show an old one
+$readme = Join-Path $PSScriptRoot 'README.md'
+$text = [IO.File]::ReadAllText($readme)
+foreach ($f in Get-ChildItem $out -Filter *.svg) {
+    $hash = (Get-FileHash $f.FullName -Algorithm SHA256).Hash.Substring(0, 8).ToLower()
+    $text = $text -replace "assets/$([regex]::Escape($f.Name))(\?v=\w+)?`"", "assets/$($f.Name)?v=$hash`""
+}
+[IO.File]::WriteAllText($readme, $text, (New-Object Text.UTF8Encoding $false))
+
 Get-ChildItem $out | Select-Object Name, Length
