@@ -86,6 +86,8 @@ function draw() {
   if (waiting) square(waiting, COLORS[waiting.color] || '#121212');
   if (picked && color) square(picked, COLORS[color] || '#121212');
   if (Date.now() % 500 < 250) for (const k of fresh.keys()) if (pixels.has(k)) ring(pixels.get(k), 'white');
+  const last = [...pixels.values()].filter(p => COLORS[p.color]).reduce((a, p) => !a || p.at >= a.at ? p : a, null);
+  if (last && (calm || Date.now() % 1000 < 500)) ring(last, 'white');
   if (waiting) ring(waiting, 'deepskyblue');
   if (mark) ring(mark, 'white');
 }
@@ -201,6 +203,10 @@ setInterval(() => {
   if (waiting && Date.now() - waiting.since > 3e5) waiting = null;
   if (Date.now() - lastLoad > (waiting ? 25000 : 70000)) load();
 }, 1000);
+
+// The last pixel blinks
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!calm) setInterval(() => { if (!document.hidden) draw(); }, 250);
 
 layout(); load();
 </script>

@@ -2,9 +2,6 @@
 <style>
 text{font:10px 'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;fill:#8c8c8c;text-anchor:middle}
 path{shape-rendering:crispEdges}
-.last{fill:none;stroke:#121212;stroke-width:2;animation:last 1s step-end infinite}
-@keyframes last{0%{stroke:#121212}50%{stroke:white}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <rect x=".5" y=".5" width="839" height="357" rx="4" fill="#121212" stroke="#333"/>
 <path fill="none" stroke="#262626" d="M28 26v320M48 26v320M68 26v320M88 26v320M108 26v320M128 26v320M148 26v320M168 26v320M188 26v320M208 26v320M228 26v320M248 26v320M268 26v320M288 26v320M308 26v320M328 26v320M348 26v320M368 26v320M388 26v320M408 26v320M428 26v320M448 26v320M468 26v320M488 26v320M508 26v320M528 26v320M548 26v320M568 26v320M588 26v320M608 26v320M628 26v320M648 26v320M668 26v320M688 26v320M708 26v320M728 26v320M748 26v320M768 26v320M788 26v320M808 26v320M828 26v320M28 26h800M28 46h800M28 66h800M28 86h800M28 106h800M28 126h800M28 146h800M28 166h800M28 186h800M28 206h800M28 226h800M28 246h800M28 266h800M28 286h800M28 306h800M28 326h800M28 346h800"/>
@@ -14,5 +11,4 @@ path{shape-rendering:crispEdges}
 <path fill="gold" d="M388 146h20v20h-20z"/>
 <path fill="limegreen" d="M88 66h20v20h-20zM108 66h20v20h-20z"/>
 <path fill="hotpink" d="M368 206h20v20h-20zM468 206h20v20h-20z"/>
-<rect class="last" x="689" y="87" width="18" height="18"/>
 </svg>

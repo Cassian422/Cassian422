@@ -91,17 +91,12 @@ foreach ($name in $colors.Keys) {
     foreach ($p in $wall.Values) { if ($p.color -eq $name) { $d += "M$($left + ($p.x - 1) * $size) $($top + ($p.y - 1) * $size)h${size}v${size}h-${size}z" } }
     if ($d) { $paths += "`n<path fill=`"$($colors[$name])`" d=`"$d`"/>" }
 }
-$last = $wall.Values | Where-Object { $_.color -ne 'Eraser' } | Select-Object -Last 1
-if ($last) { $paths += "`n<rect class=`"last`" x=`"$($left + ($last.x - 1) * $size + 1)`" y=`"$($top + ($last.y - 1) * $size + 1)`" width=`"18`" height=`"18`"/>" }
 $height = $top + $h + 12
 $svg = @"
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="$height" viewBox="0 0 840 $height" role="img" aria-label="Pixel wall">
 <style>
 text{font:10px 'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;fill:#8c8c8c;text-anchor:middle}
 path{shape-rendering:crispEdges}
-.last{fill:none;stroke:#121212;stroke-width:2;animation:last 1s step-end infinite}
-@keyframes last{0%{stroke:#121212}50%{stroke:white}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <rect x=".5" y=".5" width="839" height="$($height - 1)" rx="4" fill="#121212" stroke="#333"/>
 <path fill="none" stroke="#262626" d="$grid"/>
