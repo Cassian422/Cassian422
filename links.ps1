@@ -18,11 +18,11 @@ Save-Link 'reddit' 'Reddit' 'r/Cassian42' @{ o = 'orangered'; w = 'white' } @(
     '.........oo...', '......ooooo...', '......o..oo...', '......o.......', '...oooooooo...', 'oooooooooooooo', 'oooooooooooooo',
     '.ooowwoowwooo.', '.ooowwoowwooo.', '.oooooooooooo.', '.oowoooooowoo.', '..oowwwwwwoo..', '...oooooooo...', '..............')
 Save-Link 'steam' 'Steam' 'Cassian42' @{ b = 'steelblue'; w = 'white' } @(
-    '....bbbbbb....', '..bbbbbbbbbb..', '.bbbbbbbwwwwb.', '.bbbbbbwwbbww.', 'bbbbbbbwbbbbwb', 'bbbbbbbwbbbbwb', 'wwbbbbbwwbbwwb',
-    'wwwwbbbwwwwwbb', 'bbwwwwwwwbbbbb', 'bbwbbbwwbbbbbb', '.bwbbbwbbbbbb.', '.bwwwwwbbbbbb.', '..bbbbbbbbbb..', '....bbbbbb....')
+    '....bbbbbb....', '..bbbbbbbbbb..', '.bbbbbbbwwwbb.', '.bbbbbbwwwwwb.', 'bbbbbbwwbbbwwb', 'bbbbbbwwbbbwwb', 'wwbbbbwwbbbwwb',
+    'wwwwbbbwwwwwbb', 'bwwwwwwwwwwbbb', 'bbbwwwwwbbbbbb', '.bbwwwwbbbbbb.', '.bbbwwbbbbbbb.', '..bbbbbbbbbb..', '....bbbbbb....')
 Save-Link 'scratch' 'Scratch' 'cvdb' @{ o = 'orange'; w = 'white'; k = $bg } @(
-    '.o..........o.', '.oo........oo.', '.ooo......ooo.', '.oooooooooooo.', '.oooooooooooo.', 'oowwwoooowwwoo', 'oowkwoooowkwoo',
-    'oowwwoooowwwoo', 'ooooowkkwooooo', 'oowwwwwwwwwwoo', 'owwkwwwwwwkwwo', '.owwkkkkkkwwo.', '..owwwwwwwwo..', '...oooooooo...')
+    '.o..........o.', '.ooo......ooo.', '.oooo....oooo.', '.oooooooooooo.', 'oooooooooooooo', 'ooowwoooowwooo', 'oowwkwoowkwwoo',
+    'oowwkwoowkwwoo', 'ooowwokkowwooo', 'oooowwwwwwoooo', '.oowwkwwkwwoo.', '..oowwkkwwoo..', '...oowwwwoo...', '.....oooo.....')
 Save-Link 'duolingo' 'Duolingo' 'Cassian422' @{ g = 'limegreen'; l = 'greenyellow'; w = 'white'; k = $bg; o = 'orange' } @(
     'gg..........gg', 'gggg......gggg', 'gggggggggggggg', 'ggwwwwggwwwwgg', 'gwwwwwwwwwwwwg', 'gwwkkwwwwkkwwg', 'gwwkkwwwwkkwwg',
     'gwwwwwoowwwwwg', 'ggwwwoooowwwgg', 'ggggggoogggggg', 'gggllllllllggg', 'ggllllllllllgg', '.gggggggggggg.', '..oo......oo..')
