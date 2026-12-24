@@ -89,7 +89,6 @@ $kr += "100%{transform:rotate($(90 * ($xs.Count - 1))deg)}"
 
 # The usual banner, then one per holiday
 . (Join-Path $PSScriptRoot 'party.ps1')
-New-Item -ItemType Directory -Force $partyOut | Out-Null
 foreach ($party in @($null) + $parties) {
 $tones = if ($party) { $party.tones } else { $usual }
 $css = @"
@@ -149,7 +148,6 @@ $body += "<g transform=`"translate(0 $($top - 13))`"><g class=`"x`"><g class=`"y
 if ($party) {
     $css, $body = Get-PartyBanner $party $css $body
     Save-Svg "banner-$($party.name).svg" 840 $tall 'Cassian42' $css $body
-    Save-Scenery $party
 }
 else { Save-Svg 'banner.svg' 840 230 'Cassian42' $css $body }
 }

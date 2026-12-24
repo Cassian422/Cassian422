@@ -1,4 +1,4 @@
-# Which holiday is it? Loaded by place.ps1 and build.ps1. The dates are in docs/party/calendar.json.
+# Which holiday is it? Loaded by place.ps1 and build.ps1. The dates are in calendar.json.
 function Get-Easter([int]$y) {
     $f = { param($a, $b) [int][math]::Floor($a / $b) }
     $a = $y % 19; $b = & $f $y 100; $c = $y % 100; $d = & $f $b 4; $e = $b % 4
@@ -17,7 +17,7 @@ function Get-Today {
 }
 
 function Get-Holiday([DateTime]$day = (Get-Today)) {
-    $calendar = [IO.File]::ReadAllText((Join-Path (Split-Path $PSScriptRoot) 'docs/party/calendar.json')) | ConvertFrom-Json
+    $calendar = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'calendar.json')) | ConvertFrom-Json
     $now = $day.ToString('MM-dd', [Globalization.CultureInfo]::InvariantCulture)
     foreach ($h in $calendar) {
         if ($h.easter) {

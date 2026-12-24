@@ -1,9 +1,6 @@
 # The drawings of the holidays. Loaded by build.ps1.
-# Each holiday gives a banner (assets/banner-<name>.svg) and the scenery of the wall page (docs/party/<name>-*.svg).
-# The dates are in docs/party/calendar.json.
+# Each holiday gives a banner (assets/banner-<name>.svg). The dates are in place/calendar.json.
 $tall = 290          # height of a holiday banner
-$strip = 170         # the ground of the wall page starts here
-$partyOut = Join-Path $PSScriptRoot 'docs/party'
 
 # One letter of the drawings = one color. 1 2 3 blink like fairy lights, 4 flickers like a candle.
 $palette = New-Object 'Collections.Generic.Dictionary[string,string]'
@@ -1034,20 +1031,6 @@ function Get-Drip($glyph, $l, $party, $x0, $y0, $c) {
     "<path fill=`"$($party.drip[0])`" d=`"$cap`"/><path fill=`"$($party.drip[1])`" d=`"$lit`"/>"
 }
 
-function Save-Party($name, $w, $h, $css, $body, $box) {
-    $svg = "<svg xmlns=`"http://www.w3.org/2000/svg`" width=`"$w`" height=`"$h`" viewBox=`"$(if ($box) { $box } else { "0 0 $w $h" })`" shape-rendering=`"crispEdges`">`n$(if ($css) { "<style>$css`n@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>" })$body</svg>`n"
-    [IO.File]::WriteAllText((Join-Path $partyOut $name), $svg.Replace("`r`n", "`n"), (New-Object Text.UTF8Encoding $false))
-}
-# The scenery of the wall page
-function Save-Scenery($party) {
-    $n = $party.name
-    Save-Party "$n-back.svg" 840 $tall $partyCss (-join $party.back)
-    Save-Party "$n-far.svg" 840 $tall '' (-join (Get-Drift $party.far 21))
-    Save-Party "$n-near.svg" 840 $tall '' (-join (Get-Drift $party.near 22))
-    Save-Party "$n-top.svg" 840 45 $partyCss (-join $party.top)
-    Save-Party "$n-ground.svg" 840 ($tall - $strip) $partyCss ((-join $party.ground) + (-join $party.stand) + (-join ($party.walk | ForEach-Object { Get-Walker $_ }))) "0 $strip 840 $($tall - $strip)"
-    if ($party.fly) { Save-Party "$n-fly.svg" $party.fly.w $party.fly.h $partyCss (-join $party.fly.draw) }
-}
 # The banner: scenery behind and in front of the usual show
 function Get-PartyBanner($party, $css, $show) {
     $up = if ($party.name -in 'valentine', 'april') { '-' } else { '' }
