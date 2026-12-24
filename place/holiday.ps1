@@ -1,4 +1,4 @@
-# Which holiday is it? Loaded by place.ps1 and build.ps1. The dates are in calendar.json.
+# Which holiday is it? Loaded by place.ps1 and dice.ps1. The dates are in calendar.json.
 function Get-Easter([int]$y) {
     $f = { param($a, $b) [int][math]::Floor($a / $b) }
     $a = $y % 19; $b = & $f $y 100; $c = $y % 100; $d = & $f $b 4; $e = $b % 4
@@ -29,21 +29,5 @@ function Get-Holiday([DateTime]$day = (Get-Today)) {
         }
         elseif ([string]::CompareOrdinal($now, $h.from) -ge 0 -or [string]::CompareOrdinal($now, $h.to) -le 0) { return $h.name }
     }
-    if (Test-Lucky $day) { return 'rare' }
     ''
-}
-
-# One day out of 42, drawn from the date, so that every run of the same day agrees
-function Test-Lucky([DateTime]$day) {
-    $sha = [Security.Cryptography.SHA256]::Create()
-    $draw = $sha.ComputeHash([Text.Encoding]::UTF8.GetBytes("Cassian42 $($day.ToString('yyyy-MM-dd', [Globalization.CultureInfo]::InvariantCulture))"))
-    ([int]$draw[0] * 65536 + [int]$draw[1] * 256 + [int]$draw[2]) % 42 -eq 0
-}
-
-# Put the banner of the day in the README
-function Set-Banner([string]$text, [string]$holiday = (Get-Holiday)) {
-    $base = if ($holiday) { "banner-$holiday" } else { 'banner' }
-    $file = Get-ChildItem (Join-Path (Split-Path $PSScriptRoot) 'assets') -Filter "$base.*.svg" | Select-Object -First 1
-    if (-not $file) { return $text }
-    $text -replace 'assets/banner[\w-]*\.\w+\.svg', "assets/$($file.Name)"
 }

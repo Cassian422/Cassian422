@@ -1,12 +1,12 @@
 # The secret of the banner. Loaded by build.ps1 inside the banner section.
-# Once every 2 minutes: the normal show runs ten times (75 s), then this one runs for 15 s, then the normal one again.
-$total = 120; $start = $loop * 10
+# It plays every 15 s but stays hidden: the dice (place/dice.ps1) choose when it shows.
+$total = 15; $start = 0
 function Get-Time([double]$s) { "$(Format-Pct (($start + $s) / $total * 100))%" }
 
 $css += @"
 
-.main{animation:sm ${total}s step-end infinite}@keyframes sm{0%{opacity:1}$(Get-Time 0){opacity:0}$(Get-Time 15){opacity:1}}
-.secret{opacity:0;animation:ss ${total}s step-end infinite}@keyframes ss{0%{opacity:0}$(Get-Time 0){opacity:1}$(Get-Time 15){opacity:0}}
+.secret,.rare{visibility:hidden}
+/*dice*/
 "@
 $secret = ''
 

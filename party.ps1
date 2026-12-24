@@ -1041,7 +1041,7 @@ function Get-PartyBanner($party, $css, $show) {
     }
     $fly = ''
     if ($party.fly) {
-        $css += "`n.cross{transform:translateX(-400px);animation:cross 30s linear infinite}@keyframes cross{0%,4%{transform:translateX(-$($party.fly.w + 10)px)}42%,100%{transform:translateX(850px)}}"
+        $css += "`n.cross{transform:translateX(-400px);animation:cross 60s linear infinite}@keyframes cross{0%,2%{transform:translateX(-$($party.fly.w + 10)px)}21%,100%{transform:translateX(850px)}}"
         $fly = "<g class=`"cross`"><g transform=`"translate(0 $(if ($party.flip) { 146 } else { 24 }))`">$(-join $party.fly.draw)</g></g>"
     }
     if ($party.flip) { $show = "<g transform=`"translate(0 $($party.flip)) scale(1 -1)`">$show</g>" }

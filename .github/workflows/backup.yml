@@ -1,9 +1,9 @@
-name: Holidays
+name: Wall backup
 
-# Puts up the banner of the day just after midnight in Belgium. The second time is there in case GitHub skips the first.
+# Keeps a copy of the wall each month in place/history (the second day is there in case GitHub skips the first)
 on:
   schedule:
-    - cron: '7 0,6 * * *'
+    - cron: '17 3 1,2 * *'
       timezone: Europe/Brussels
   workflow_dispatch:
 
@@ -15,7 +15,7 @@ concurrency:
   group: pixel-wall
 
 jobs:
-  decorate:
+  backup:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

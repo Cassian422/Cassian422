@@ -1,14 +1,9 @@
-# The legendary secret: a black hole eats the name. Loaded by build.ps1 instead of secret.ps1 for assets/banner-rare.svg.
-# One day out of 42 gets this banner, see place/holiday.ps1.
-$total = 45; $start = 15; $long = 22.5
+# The legendary secret: a black hole eats the name. Loaded by build.ps1 after secret.ps1.
+# It plays every 22.5 s but stays hidden: the dice (place/dice.ps1) choose when it shows.
+$total = 22.5; $start = 0; $long = 22.5
 function Get-Time([double]$s) { "$(Format-Pct (($start + $s) / $total * 100))%" }
 $hx = 420; $hy = 114   # center of the hole
 
-$css += @"
-
-.main{animation:sm ${total}s step-end infinite}@keyframes sm{0%{opacity:1}$(Get-Time 0){opacity:0}$(Get-Time $long){opacity:1}}
-.secret{opacity:0;animation:ss ${total}s step-end infinite}@keyframes ss{0%{opacity:0}$(Get-Time 0){opacity:1}$(Get-Time $long){opacity:0}}
-"@
 $secret = ''
 $random = New-Object Random 4242
 # Shown only between two moments
@@ -73,10 +68,10 @@ for ($l = 0; $l -lt $word.Length; $l++) {
     $css += "`n.e$l{transform-origin:${cx}px ${cy}px;animation:e$l ${total}s linear infinite}@keyframes e$l{0%,$(Get-Time 2.2){transform:none;animation-timing-function:ease-in}$(Get-Time $in){transform:translate($([int]($dx * 0.06))px,-4px) rotate($([int]($spin / 90))deg) scale(1);animation-timing-function:cubic-bezier(.5,0,.9,.6)}$(Get-Time ($in + 1.15)){transform:translate(${dx}px,${dy}px) rotate(${spin}deg) scale(.02)}$(Get-Time ($in + 1.16)),100%{transform:translate(${dx}px,${dy}px) scale(0)}}"
     $letters += "<g class=`"e$l t`">"
     foreach ($t in 0..2) {
-        $css += "`n.s$l$t{fill:$($dark[$t]);animation:s$l$t ${total}s step-end infinite}@keyframes s$l$t{0%{fill:$($dark[$t])}$(Get-Time (0.5 + $l * 0.08)){fill:$($tones[$l % 3][$t])}}"
-        $letters += "<use class=`"s$l$t`" href=`"#g$l$t`"/>"
+        $css += "`n.u$l$t{fill:$($dark[$t]);animation:u$l$t ${total}s step-end infinite}@keyframes u$l$t{0%{fill:$($dark[$t])}$(Get-Time (0.5 + $l * 0.08)){fill:$($tones[$l % 3][$t])}}"
+        $letters += "<use class=`"u$l$t`" href=`"#g$l$t`"/>"
     }
-    $letters += "</g>`n"
+    $letters += "$($extra[$l])</g>`n"
     # Born again in gold
     $born = 9.7 + [array]::IndexOf($order, $l) * 0.05
     $css += "`n.o$l{transform-origin:${cx}px ${cy}px;transform:scale(0);animation:o$l ${total}s linear infinite}@keyframes o$l{0%,$(Get-Time $born){transform:translate(${dx}px,${dy}px) rotate($(-$spin)deg) scale(0);animation-timing-function:cubic-bezier(.2,1.25,.4,1)}$(Get-Time ($born + 1.3)),100%{transform:none}}"
@@ -129,7 +124,7 @@ yyyyyyyyyyyyy
 yryyycyyyryyy
 YYYYYYYYYYYYY
 '@
-$secret += Get-Show 12 15.4 "<g transform=`"translate(0 54)`"><g class=`"cr`"><g class=`"fa`">$($tail[0])</g><g class=`"fb`">$($tail[1])</g>$face$(Get-Sprite $crown -13 -25 2)</g></g>"
+$secret += Get-Show 12 15.4 "<g transform=`"translate(0 54)`"><g class=`"cr`"><g class=`"fa`">$($tail[0])</g><g class=`"fb`">$($tail[1])</g>$bare$(Get-Sprite $crown -13 -25 2)</g></g>"
 
 $abc = @{
     'L' = '#....', '#....', '#....', '#....', '#....', '#....', '#####'
@@ -148,4 +143,4 @@ for ($i = 0; $i -lt $prize.Length; $i++) {
     $pass = 12 + ($px + 270) / 1160 * 3.4   # when the end of the rainbow goes by
     $secret += Get-Show $pass 21.6 "<path class=`"lg`" style=`"animation-delay:-$($i * 2)00ms`" fill=`"$($bands[$i % 6])`" d=`"$(Get-PixelPath $abc[[string]$prize[$i]] $px 38 5)`"/>"
 }
-$body = "$frame<clipPath id=`"box`"><rect x=`"1`" y=`"1`" width=`"838`" height=`"228`" rx=`"3`"/></clipPath><defs>$shapes</defs>`n<g class=`"main`">$body</g>`n<g clip-path=`"url(#box)`"><g class=`"secret`">$secret</g></g>"
+$body += "<clipPath id=`"cut`"><rect x=`"1`" y=`"1`" width=`"838`" height=`"$(if ($party) { $tall } else { 228 })`" rx=`"3`"/></clipPath>`n<g clip-path=`"url(#cut)`"><g class=`"rare`">$secret</g></g>"

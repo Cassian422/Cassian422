@@ -1,6 +1,5 @@
 # Generates the SVG files of the profile README: .\build.ps1
 $ErrorActionPreference = 'Stop'
-. (Join-Path $PSScriptRoot 'place/holiday.ps1')
 $out = Join-Path $PSScriptRoot 'assets'
 New-Item -ItemType Directory -Force $out | Out-Null
 
@@ -87,10 +86,9 @@ $kx += '100%{transform:translateX(870px)}'
 $ky += '100%{transform:translateY(0)}'
 $kr += "100%{transform:rotate($(90 * ($xs.Count - 1))deg)}"
 
-# The usual banner, the legendary one, then one per holiday
+# The usual banner, then one per holiday. place/dice.ps1 finishes them
 . (Join-Path $PSScriptRoot 'party.ps1')
-foreach ($kind in @('usual', 'rare') + $parties) {
-$party = if ($kind -is [hashtable]) { $kind } else { $null }
+foreach ($party in @($null) + $parties) {
 $tones = if ($party) { $party.tones } else { $usual }
 $css = @"
 .t{shape-rendering:crispEdges}
@@ -143,14 +141,16 @@ $face = "<path fill=`"orange`" d=`"M-11-13h22v2h2v22h-2v2h-22v-2h-2v-22h2z`"/>"
 foreach ($c in @('s', '#bd7a00'), @('k', $bg), @('p', 'tomato')) {
     $face += "<path fill=`"$($c[1])`" d=`"$(Get-PixelPath ($cube | ForEach-Object { ($_ -creplace "[^$($c[0])]", '.').Replace($c[0], '#') }) -13 -13 2)`"/>"
 }
+$bare = $face
 if ($party) { $face += -join (Get-Sprite $pics[$party.hat] -13 (-13 - 2 * (Get-Rows $party.hat)) 2) }
 $body += "<g transform=`"translate(0 $($top - 13))`"><g class=`"x`"><g class=`"y`"><g class=`"r`">$face</g></g></g></g>"
-. (Join-Path $PSScriptRoot $(if ($kind -eq 'rare') { 'rare.ps1' } else { 'secret.ps1' }))
+. (Join-Path $PSScriptRoot 'secret.ps1')
+. (Join-Path $PSScriptRoot 'rare.ps1')
 if ($party) {
     $css, $body = Get-PartyBanner $party $css $body
     Save-Svg "banner-$($party.name).svg" 840 $tall 'Cassian42' $css $body
 }
-else { Save-Svg $(if ($kind -eq 'rare') { 'banner-rare.svg' } else { 'banner.svg' }) 840 230 'Cassian42' $css $body }
+else { Save-Svg 'banner.svg' 840 230 'Cassian42' $css $body }
 }
 
 # ---------------------------------------------------------------- cards
@@ -225,6 +225,6 @@ foreach ($f in Get-ChildItem $out -Filter *.svg | Where-Object { $_.Name -notmat
     Move-Item $f.FullName (Join-Path $out $named)
     $text = $text -replace "assets/$($f.BaseName)(\.[0-9a-f]{8})?\.svg(\?v=\w+)?`"", "assets/$named`""
 }
-[IO.File]::WriteAllText($readme, (Set-Banner $text), (New-Object Text.UTF8Encoding $false))
+[IO.File]::WriteAllText($readme, $text, (New-Object Text.UTF8Encoding $false))
 
 Get-ChildItem $out | Select-Object Name, Length

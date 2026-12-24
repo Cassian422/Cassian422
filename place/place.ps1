@@ -75,7 +75,7 @@ if ($Do -eq 'remove') {
 # The first line ends with the time of the last change: the page keeps the newest copy it finds
 $text = ''
 foreach ($p in $wall.Values) { $text += "$($p.x),$($p.y),$($p.color),$($p.by),$($p.at)`n" }
-$first, $rest = if (Test-Path $csv) { [IO.File]::ReadAllText($csv) -split "`n", 2 } else { '', '' }
+$first, $rest = if (Test-Path $csv) { [IO.File]::ReadAllText($csv).Replace("`r", '') -split "`n", 2 } else { '', '' }
 if ($rest -cne $text -or $first -notmatch '^x,y,color,by,at,\d') { $first = "x,y,color,by,at,$(Get-Now)" }
 [IO.File]::WriteAllText($csv, "$first`n$text", $utf8)
 [IO.File]::WriteAllText((Join-Path $root 'docs/pixels.csv'), "$first`n$text", $utf8)
@@ -115,7 +115,7 @@ $assets = Join-Path $root 'assets'
 Get-ChildItem $assets -Filter 'wall.*.svg' | Remove-Item
 [IO.File]::WriteAllText((Join-Path $assets "wall.$hash.svg"), $svg, $utf8)
 $readme = Join-Path $root 'README.md'
-[IO.File]::WriteAllText($readme, (Set-Banner ([IO.File]::ReadAllText($readme) -replace 'assets/wall\.\w+\.svg', "assets/wall.$hash.svg")), $utf8)
+[IO.File]::WriteAllText($readme, ([IO.File]::ReadAllText($readme) -replace 'assets/wall\.\w+\.svg', "assets/wall.$hash.svg"), $utf8)
 
 # One copy of the wall a month, to go back if someone ruins it
 if ($env:GITHUB_ACTIONS) {
