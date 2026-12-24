@@ -7,7 +7,7 @@ on:
     - cron: '7,37 * * * *'
   push:
     branches: [main]
-    paths: ['assets/banner*', 'assets/aquarium*', 'place/dice.ps1', 'place/fish.ps1', 'place/holiday.ps1', 'place/calendar.json', '.github/workflows/banner.yml']
+    paths: ['assets/banner*', 'assets/aquarium*', 'place/dice.ps1', 'place/fish.ps1', 'place/show.ps1', 'place/holiday.ps1', 'place/calendar.json', '.github/workflows/banner.yml']
   issues:
     types: [opened]
   workflow_dispatch:
@@ -44,4 +44,5 @@ jobs:
           git push -q -f "https://x-access-token:$env:GH_TOKEN@github.com/$env:GITHUB_REPOSITORY.git" banner
           if ($LASTEXITCODE -ne 0) { throw 'Could not push the images' }
           Set-Location $env:GITHUB_WORKSPACE
+          ./place/show.ps1 -Image (Join-Path $out 'aquarium.svg')
           ./place/fish.ps1 -Answer

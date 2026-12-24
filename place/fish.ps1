@@ -6,7 +6,7 @@
 param([string]$Out, [string[]]$Names, [switch]$Answer)
 $ErrorActionPreference = 'Stop'
 $owner = 'Cassian422'
-$most = 36          # above that, 36 people are drawn at random each time
+$most = 36          # above that, 36 people are drawn at random each day
 
 $common = 'clown', 'angel', 'tang', 'long', 'tetra', 'veil'
 $rare = 'puffer', 'turtle', 'jelly', 'angler'
@@ -49,7 +49,7 @@ if ($Answer) {
     foreach ($issue in ($open -join "`n") | ConvertFrom-Json | ForEach-Object { $_ }) {
         if ([string]$issue.title -notlike 'Fish*') { continue }
         $k = Get-Kind ([string]$issue.author.login)
-        gh issue close ([int]$issue.number) --comment "You are in the aquarium: $($called[$k.shape]).$($luck[$k.rank]) It shows up within 5 minutes: https://github.com/$owner"
+        gh issue close ([int]$issue.number) --comment "You are in the aquarium: $($called[$k.shape]).$($luck[$k.rank]) Look at the profile: https://github.com/$owner"
     }
     return
 }
@@ -66,7 +66,7 @@ $shown = @{}
 if ($Names) { $Names = foreach ($n in $Names) { $login, $typed = $n -split '=', 2; $shown[$login] = Get-Shown $login $typed; $login } }
 
 $people = @(if ($Names) { $Names } else { Get-People })
-if ($people.Count -gt $most) { $people = @($owner) + @($people | Where-Object { $_ -ne $owner } | Get-Random -Count ($most - 1)) }
+if ($people.Count -gt $most) { $people = @($owner) + @($people | Where-Object { $_ -ne $owner } | Get-Random -Count ($most - 1) -SetSeed ([int](Get-Date).ToUniversalTime().ToString('yyyyMMdd'))) }
 
 if (-not $Names) {
     foreach ($login in $people) {
