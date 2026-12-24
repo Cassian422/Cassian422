@@ -1,0 +1,39 @@
+name: Pixel wall
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      do:
+        description: What to do
+        type: choice
+        options: [issues, draw, remove, reset]
+        default: issues
+      who:
+        description: "For remove: the account whose pixels must go"
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+
+# One run at a time. Each run handles every open pixel issue, so a skipped run loses nothing.
+concurrency:
+  group: pixel-wall
+
+jobs:
+  place:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DO: ${{ inputs.do || 'issues' }}
+          WHO: ${{ inputs.who }}
+        run: ./place/place.ps1 -Do $env:DO -Who $env:WHO

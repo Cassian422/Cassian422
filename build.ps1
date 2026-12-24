@@ -22,6 +22,16 @@ function Get-PixelPath($rows, [double]$x, [double]$y, [double]$cell) {
     $d
 }
 
+# One path per color; each letter of the art maps to a color
+function Get-Art($rows, $colors, [double]$x = 24, [double]$y = 28, [double]$cell = 9) {
+    $r = ''
+    foreach ($key in $colors.Keys) {
+        $mask = @($rows | ForEach-Object { -join ($_.ToCharArray() | ForEach-Object { if ([string]$_ -ceq $key) { '#' } else { '.' } }) })
+        $r += "`n<path fill=`"$($colors[$key])`" d=`"$(Get-PixelPath $mask $x $y $cell)`"/>"
+    }
+    $r
+}
+
 function Save-Svg($name, $w, $h, $label, $css, $body) {
     $svg = @"
 <svg xmlns="http://www.w3.org/2000/svg" width="$w" height="$h" viewBox="0 0 $w $h" role="img" aria-label="$label">
@@ -85,7 +95,8 @@ $css = @"
 @keyframes by{$ky}
 @keyframes br{$kr}
 "@
-$body = "<rect x=`".5`" y=`".5`" width=`"839`" height=`"229`" rx=`"4`" fill=`"$bg`" stroke=`"#333`"/>`n"
+$body = ''; $shapes = ''
+$frame = "<rect x=`".5`" y=`".5`" width=`"839`" height=`"229`" rx=`"4`" fill=`"$bg`" stroke=`"#333`"/>`n"
 for ($l = 0; $l -lt $word.Length; $l++) {
     $glyph = $font[[string]$word[$l]]
     $masks = @(@(), @(), @())
@@ -112,7 +123,8 @@ for ($l = 0; $l -lt $word.Length; $l++) {
     foreach ($t in 0..2) {
         $color = $tones[$l % 3][$t]
         $css += "`n.l$l$t{fill:$color;animation:c$l$t ${loop}s linear infinite}@keyframes c$l$t{0%,$(Format-Pct $at[0])%{fill:$($dark[$t])}$(Format-Pct ($at[0] + 0.2))%,93%{fill:$color}97%,100%{fill:$($dark[$t])}}"
-        $body += "<path class=`"l$l$t`" d=`"$(Get-PixelPath $masks[$t] ($left + $l * $pitch) $top $cell)`"/>"
+        $shapes += "<path id=`"g$l$t`" d=`"$(Get-PixelPath $masks[$t] ($left + $l * $pitch) $top $cell)`"/>"
+        $body += "<use class=`"l$l$t`" href=`"#g$l$t`"/>"
     }
     $body += "</g>`n"
 }
@@ -123,6 +135,7 @@ foreach ($c in @('s', '#a8a8a8'), @('k', $bg), @('p', 'lightpink')) {
     $face += "<path fill=`"$($c[1])`" d=`"$(Get-PixelPath ($cube | ForEach-Object { ($_ -creplace "[^$($c[0])]", '.').Replace($c[0], '#') }) -13 -13 2)`"/>"
 }
 $body += "<g transform=`"translate(0 $($top - 13))`"><g class=`"x`"><g class=`"y`"><g class=`"r`">$face</g></g></g></g>"
+. (Join-Path $PSScriptRoot 'secret.ps1')
 Save-Svg 'banner.svg' 840 230 'Cassian42' $css $body
 
 # ---------------------------------------------------------------- cards
