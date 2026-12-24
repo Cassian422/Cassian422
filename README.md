@@ -1,4 +1,4 @@
-<img src="assets/banner.8fb3f4ee.svg" alt="Cassian42" width="840">
+<img src="assets/banner.3ef29e84.svg" alt="Cassian42" width="840">
 
 <a href="https://www.youtube.com/@cassian42"><img src="assets/link-youtube.e73d7d36.svg" alt="YouTube: @cassian42" width="276"></a>
 <a href="https://x.com/Cassian42"><img src="assets/link-x.cb6eefa9.svg" alt="X: @Cassian42" width="276"></a>
@@ -17,4 +17,4 @@
 
 Click the wall to place a pixel.
 
-<a href="https://cassian422.github.io/Cassian422/"><img src="assets/wall.4d1239eb.svg" alt="Pixel wall: click to place a pixel" width="840"></a>
+<a href="https://cassian422.github.io/Cassian422/"><img src="assets/wall.3ec6adf0.svg" alt="Pixel wall: click to place a pixel" width="840"></a>

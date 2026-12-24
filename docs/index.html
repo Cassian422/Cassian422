@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixel wall</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='white' d='M0 0h8v8h-8z'/%3E%3Cpath fill='%23121212' d='M1 2h2v2h-2zM5 2h2v2h-2zM2 5h1v1h-1zM5 5h1v1h-1zM3 6h2v1h-2z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='orange' d='M0 0h8v8h-8z'/%3E%3Cpath fill='%23121212' d='M1 2h2v2h-2zM5 2h2v2h-2zM2 5h1v1h-1zM5 5h1v1h-1zM3 6h2v1h-2z'/%3E%3C/svg%3E">
 <style>
 :root { color-scheme: dark; --ink: #f2f2f2; --dim: #a0a0a0; --line: #333; --panel: #1c1c1c; }
 * { box-sizing: border-box; }
@@ -51,7 +51,8 @@ const COLORS = {
 };
 const $ = id => document.getElementById(id);
 const canvas = $('wall'), ctx = canvas.getContext('2d'), pop = $('pop');
-let pixels = new Map(), cell = 20, axis = 22, hover = null, picked = null, color = null, waiting = null, lastLoad = 0, timer = 0;
+let pixels = new Map(), cell = 20, axis = 22, hover = null, picked = null, color = null, waiting = null, lastLoad = 0, known = 0;
+const fresh = new Map();
 
 const key = p => p.x + ',' + p.y;
 const nameOf = p => String.fromCharCode(64 + p.y) + p.x;
@@ -84,6 +85,7 @@ function draw() {
   for (const p of pixels.values()) if (COLORS[p.color]) square(p, COLORS[p.color]);
   if (waiting) square(waiting, COLORS[waiting.color] || '#121212');
   if (picked && color) square(picked, COLORS[color] || '#121212');
+  if (Date.now() % 500 < 250) for (const k of fresh.keys()) if (pixels.has(k)) ring(pixels.get(k), 'white');
   if (waiting) ring(waiting, 'deepskyblue');
   if (mark) ring(mark, 'white');
 }
@@ -138,8 +140,6 @@ function place(name) {
   open(`https://github.com/${REPO}/issues/new?${q}`, '_blank', 'noopener');
   waiting = p; pick(null);
   $('status').textContent = `Click Create on GitHub, and ${nameOf(p)} will change here in about a minute.`;
-  clearInterval(timer);
-  timer = setInterval(() => { if (!waiting || Date.now() - waiting.since > 6e5) clearInterval(timer); else if (!document.hidden) load(); }, 20000);
 }
 
 canvas.onpointermove = e => { if (e.pointerType === 'mouse') { hover = at(e); draw(); } };
@@ -163,22 +163,44 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && Da
 async function load() {
   lastLoad = Date.now();
   try {
-    let r = await fetch(`https://api.github.com/repos/${REPO}/contents/place/pixels.csv`, { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
-    if (!r.ok) r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/place/pixels.csv`, { cache: 'no-store' });
+    let r = await fetch(`https://api.github.com/repos/${REPO}/contents/place/pixels.csv`, { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }).catch(() => null);
+    const backup = !r || !r.ok;
+    if (backup) r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/place/pixels.csv`, { cache: 'no-store' });
     if (!r.ok) throw new Error(r.status);
     const next = new Map();
+    let newest = 0;
     for (const line of (await r.text()).split('\n').slice(1)) {
       const [x, y, c, by, when] = line.split(',');
-      if (x >= 1 && x <= COLS && y >= 1 && y <= ROWS && c in COLORS) next.set(x + ',' + y, { x: +x, y: +y, color: c, by, at: Date.parse(when) });
+      if (!(x >= 1 && x <= COLS && y >= 1 && y <= ROWS && c in COLORS)) continue;
+      const p = { x: +x, y: +y, color: c, by, at: Date.parse(when) };
+      next.set(key(p), p); newest = Math.max(newest, p.at);
     }
-    pixels = next;
+    // The backup copy can be 5 minutes old: never go back in time
+    if (backup && newest < known) return;
+    if (known) for (const [k, p] of next) { const old = pixels.get(k); if (!old || old.at !== p.at) fresh.set(k, Date.now() + 3000); }
+    known = newest; pixels = next;
     if (waiting) {
       const now = pixels.get(key(waiting));
       if (now && now.color === waiting.color && now.at > waiting.since - 60000) { $('status').textContent = `${nameOf(waiting)} is on the wall.`; waiting = null; }
-    } else $('status').textContent = '';
+    }
     draw();
-  } catch { $('status').textContent = 'The wall could not be loaded. Try again in a few minutes.'; }
+    if (fresh.size) flash();
+  } catch { if (!known) $('status').textContent = 'The wall could not be loaded. Try again in a few minutes.'; }
 }
+
+// Pixels that just arrived blink for 3 seconds
+function flash() {
+  for (const [k, end] of fresh) if (end < Date.now()) fresh.delete(k);
+  draw();
+  if (fresh.size) setTimeout(flash, 250);
+}
+
+// GitHub allows 60 requests an hour per visitor: every 70 s, every 25 s while a pixel is on its way
+setInterval(() => {
+  if (document.hidden) return;
+  if (waiting && Date.now() - waiting.since > 3e5) waiting = null;
+  if (Date.now() - lastLoad > (waiting ? 25000 : 70000)) load();
+}, 1000);
 
 layout(); load();
 </script>

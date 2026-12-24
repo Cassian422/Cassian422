@@ -130,8 +130,8 @@ for ($l = 0; $l -lt $word.Length; $l++) {
 }
 # The cube, 13x13
 $cube = @('.wwwwwwwwwww.', 'wwwwwwwwwwwws', 'wwwwwwwwwwwws', 'wwkkwwwwkkwws', 'wwkkwwwwkkwws', 'wwkkwwwwkkwws', 'wwwwwwwwwwwws', 'wpwwkwwkwwpws', 'wppwwkkwwppws', 'wwwwwwwwwwwws', 'wwwwwwwwwwwws', 'wwwwwwwwwwwws', '.sssssssssss.')
-$face = "<path fill=`"$ink`" d=`"M-11-13h22v2h2v22h-2v2h-22v-2h-2v-22h2z`"/>"
-foreach ($c in @('s', '#a8a8a8'), @('k', $bg), @('p', 'lightpink')) {
+$face = "<path fill=`"orange`" d=`"M-11-13h22v2h2v22h-2v2h-22v-2h-2v-22h2z`"/>"
+foreach ($c in @('s', '#bd7a00'), @('k', $bg), @('p', 'tomato')) {
     $face += "<path fill=`"$($c[1])`" d=`"$(Get-PixelPath ($cube | ForEach-Object { ($_ -creplace "[^$($c[0])]", '.').Replace($c[0], '#') }) -13 -13 2)`"/>"
 }
 $body += "<g transform=`"translate(0 $($top - 13))`"><g class=`"x`"><g class=`"y`"><g class=`"r`">$face</g></g></g></g>"
