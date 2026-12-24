@@ -37,7 +37,7 @@ for ($l = 0; $l -lt $word.Length; $l++) {
         $css += "`n.s$l$t{fill:$($dark[$t]);animation:s$l$t ${total}s step-end infinite}@keyframes s$l$t{$k}"
         $secret += "<use class=`"s$l$t`" href=`"#g$l$t`"/>"
     }
-    $secret += "</g>`n"
+    $secret += "$($extra[$l])</g>`n"
 }
 
 # Beam, then the saucer that takes the cube away

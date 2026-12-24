@@ -27,8 +27,21 @@ footer { min-height: 21px; color: var(--dim); }
 #colors .none { background: #121212; border-color: #666; position: relative; }
 #colors .none::after { content: ''; position: absolute; left: 3px; right: 3px; top: calc(50% - 1px); height: 2px; background: tomato; transform: rotate(-45deg); }
 button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid deepskyblue; outline-offset: 2px; }
+#party { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+#party > * { position: absolute; left: 0; right: 0; image-rendering: pixelated; }
+#party .back { top: 0; height: 290px; }
+#party .far, #party .near { top: -290px; bottom: -290px; opacity: .55; animation: fall 26s linear infinite; }
+#party .near { animation-duration: 13s; }
+#party .top { top: 0; height: 45px; }
+#party .ground { bottom: 0; height: 120px; }
+#party .fly { top: 44px; right: auto; animation: fly 24s linear infinite; }
+#party.rise .far, #party.rise .near { animation-direction: reverse; }
+@keyframes fall { to { transform: translateY(290px); } }
+@keyframes fly { 0% { transform: translateX(-340px); } 70%, 100% { transform: translateX(100vw); } }
+body.party { padding-top: 48px; padding-bottom: 124px; }
+@media (prefers-reduced-motion: reduce) { #party > * { animation: none !important; } #party .fly { display: none; } }
 @media (max-width: 700px) {
-  body { justify-content: flex-start; padding-bottom: 210px; }
+  body, body.party { justify-content: flex-start; padding-bottom: 210px; }
   #pop { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: auto; border-width: 1px 0 0; border-radius: 0; }
   #colors { grid-template-columns: repeat(7, 1fr); }
   #colors button { width: 100%; height: 38px; }
@@ -60,7 +73,7 @@ const nameOf = p => String.fromCharCode(64 + p.y) + p.x;
 function layout() {
   const narrow = innerWidth <= 700;
   const wide = Math.floor((document.documentElement.clientWidth - 32 - axis) / COLS);
-  const high = Math.floor((innerHeight - 130 - axis) / ROWS);
+  const high = Math.floor((innerHeight - (document.body.classList.contains('party') ? 255 : 130) - axis) / ROWS);
   cell = narrow ? 20 : Math.max(16, Math.min(wide, high, 40));
   const w = axis + COLS * cell + 1, h = axis + ROWS * cell + 1, r = devicePixelRatio || 1;
   canvas.width = Math.round(w * r); canvas.height = Math.round(h * r);
@@ -73,7 +86,7 @@ function layout() {
 function square(p, fill) { ctx.fillStyle = fill; ctx.fillRect(axis + (p.x - 1) * cell, axis + (p.y - 1) * cell, cell, cell); }
 
 function draw() {
-  ctx.fillStyle = '#121212'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.strokeStyle = '#292929'; ctx.lineWidth = 1; ctx.beginPath();
   for (let i = 0; i <= COLS; i++) { const x = axis + i * cell + .5; ctx.moveTo(x, axis); ctx.lineTo(x, axis + ROWS * cell); }
   for (let i = 0; i <= ROWS; i++) { const y = axis + i * cell + .5; ctx.moveTo(axis, y); ctx.lineTo(axis + COLS * cell, y); }
@@ -207,6 +220,42 @@ setInterval(() => {
 // The last pixel blinks
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!calm) setInterval(() => { if (!document.hidden) draw(); }, 250);
+
+// Holidays: same drawings as the banner of the profile. ?party=halloween shows one on any day
+function easter(y) {
+  const f = Math.floor, a = y % 19, b = f(y / 100), c = y % 100, h = (19 * a + b - f(b / 4) - f((b - f((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * f(c / 4) - h - c % 4) % 7, n = h + l - 7 * f((a + 11 * h + 22 * l) / 451) + 114;
+  return Date.UTC(y, f(n / 31) - 1, n % 31 + 1);
+}
+function holiday(list, day) {
+  const y = day.getFullYear(), m = day.getMonth(), d = day.getDate();
+  const now = String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'), away = (Date.UTC(y, m, d) - easter(y)) / 864e5;
+  return list.find(h => h.easter ? away >= h.easter[0] && away <= h.easter[1] : h.from <= h.to ? now >= h.from && now <= h.to : now >= h.from || now <= h.to);
+}
+async function decorate() {
+  const list = await (await fetch('party/calendar.json')).json();
+  const asked = new URLSearchParams(location.search).get('party');
+  const h = asked === null ? holiday(list, new Date()) : list.find(h => h.name === asked);
+  const old = $('party'), name = h ? h.name : '';
+  if ((old ? old.dataset.name : '') === name) return;
+  if (old) old.remove();
+  document.body.classList.toggle('party', !!h);
+  if (h) {
+    const box = document.createElement('div');
+    box.id = 'party'; box.dataset.name = name; box.className = h.rise ? 'rise' : ''; box.setAttribute('aria-hidden', 'true');
+    for (const layer of ['back', 'far', 'near', 'fly', 'ground', 'top']) {
+      const e = document.createElement(layer === 'fly' ? 'img' : 'div');
+      e.className = layer;
+      if (layer === 'fly') { e.alt = ''; e.onerror = () => e.remove(); e.src = `party/${name}-fly.svg`; }
+      else e.style.background = `url(party/${name}-${layer}.svg) ${layer === 'near' || layer === 'far' ? 'repeat' : 'repeat-x'}`;
+      box.append(e);
+    }
+    document.body.append(box);
+  }
+  layout();
+}
+decorate().catch(() => {});
+setInterval(() => { if (!document.hidden) decorate().catch(() => {}); }, 6e5);
 
 layout(); load();
 </script>

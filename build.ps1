@@ -1,5 +1,6 @@
 # Generates the SVG files of the profile README: .\build.ps1
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'place/holiday.ps1')
 $out = Join-Path $PSScriptRoot 'assets'
 New-Item -ItemType Directory -Force $out | Out-Null
 
@@ -60,7 +61,7 @@ $font = @{
     '2' = Expand-Glyph ($round + '2 ####......####', '2 ..........####', '1 .........#####', '1 ........#####.', '1 .......#####..', '1 ......#####...', '1 .....#####....', '1 ....#####.....', '1 ...#####......', '1 ..#####.......', '4 ##############')
 }
 # Body, lit edge, shaded edge
-$tones = @('gold', '#ffef9e', '#c99700'), @('deepskyblue', '#a5e6ff', '#0086b8'), @('tomato', '#ffab99', '#c23a22')
+$usual = @('gold', '#ffef9e', '#c99700'), @('deepskyblue', '#a5e6ff', '#0086b8'), @('tomato', '#ffab99', '#c23a22')
 $dark = '#3d3d3d', '#525252', '#2a2a2a'
 $word = 'CASSIAN42'
 $cell = 5; $left = 49; $top = 92; $pitch = 84
@@ -86,6 +87,11 @@ $kx += '100%{transform:translateX(870px)}'
 $ky += '100%{transform:translateY(0)}'
 $kr += "100%{transform:rotate($(90 * ($xs.Count - 1))deg)}"
 
+# The usual banner, then one per holiday
+. (Join-Path $PSScriptRoot 'party.ps1')
+New-Item -ItemType Directory -Force $partyOut | Out-Null
+foreach ($party in @($null) + $parties) {
+$tones = if ($party) { $party.tones } else { $usual }
 $css = @"
 .t{shape-rendering:crispEdges}
 .x{transform:translateX(-30px);animation:bx ${loop}s linear infinite}
@@ -97,6 +103,8 @@ $css = @"
 "@
 $body = ''; $shapes = ''
 $frame = "<rect x=`".5`" y=`".5`" width=`"839`" height=`"229`" rx=`"4`" fill=`"$bg`" stroke=`"#333`"/>`n"
+if ($party) { $frame = '' }
+$extra = @{}
 for ($l = 0; $l -lt $word.Length; $l++) {
     $glyph = $font[[string]$word[$l]]
     $masks = @(@(), @(), @())
@@ -113,6 +121,7 @@ for ($l = 0; $l -lt $word.Length; $l++) {
         }
         foreach ($t in 0..2) { $masks[$t] += $line[$t] }
     }
+    $extra[$l] = if ($party) { Get-Drip $glyph $l $party ($left + $l * $pitch) $top $cell } else { '' }
     $at = @(); for ($i = 0; $i -lt $lands.Count; $i++) { if ($lands[$i][0] -eq $l) { $at += ($i + 1) * $hop } }
     $dip = '0%{transform:translateY(0)}'
     foreach ($p in $at) {
@@ -126,7 +135,7 @@ for ($l = 0; $l -lt $word.Length; $l++) {
         $shapes += "<path id=`"g$l$t`" d=`"$(Get-PixelPath $masks[$t] ($left + $l * $pitch) $top $cell)`"/>"
         $body += "<use class=`"l$l$t`" href=`"#g$l$t`"/>"
     }
-    $body += "</g>`n"
+    $body += "$($extra[$l])</g>`n"
 }
 # The cube, 13x13
 $cube = @('.wwwwwwwwwww.', 'wwwwwwwwwwwws', 'wwwwwwwwwwwws', 'wwkkwwwwkkwws', 'wwkkwwwwkkwws', 'wwkkwwwwkkwws', 'wwwwwwwwwwwws', 'wpwwkwwkwwpws', 'wppwwkkwwppws', 'wwwwwwwwwwwws', 'wwwwwwwwwwwws', 'wwwwwwwwwwwws', '.sssssssssss.')
@@ -134,9 +143,16 @@ $face = "<path fill=`"orange`" d=`"M-11-13h22v2h2v22h-2v2h-22v-2h-2v-22h2z`"/>"
 foreach ($c in @('s', '#bd7a00'), @('k', $bg), @('p', 'tomato')) {
     $face += "<path fill=`"$($c[1])`" d=`"$(Get-PixelPath ($cube | ForEach-Object { ($_ -creplace "[^$($c[0])]", '.').Replace($c[0], '#') }) -13 -13 2)`"/>"
 }
+if ($party) { $face += -join (Get-Sprite $pics[$party.hat] -13 (-13 - 2 * (Get-Rows $party.hat)) 2) }
 $body += "<g transform=`"translate(0 $($top - 13))`"><g class=`"x`"><g class=`"y`"><g class=`"r`">$face</g></g></g></g>"
 . (Join-Path $PSScriptRoot 'secret.ps1')
-Save-Svg 'banner.svg' 840 230 'Cassian42' $css $body
+if ($party) {
+    $css, $body = Get-PartyBanner $party $css $body
+    Save-Svg "banner-$($party.name).svg" 840 $tall 'Cassian42' $css $body
+    Save-Scenery $party
+}
+else { Save-Svg 'banner.svg' 840 230 'Cassian42' $css $body }
+}
 
 # ---------------------------------------------------------------- cards
 function Get-CardBody($title, $line1, $line2) {
@@ -210,6 +226,6 @@ foreach ($f in Get-ChildItem $out -Filter *.svg | Where-Object { $_.Name -notmat
     Move-Item $f.FullName (Join-Path $out $named)
     $text = $text -replace "assets/$($f.BaseName)(\.[0-9a-f]{8})?\.svg(\?v=\w+)?`"", "assets/$named`""
 }
-[IO.File]::WriteAllText($readme, $text, (New-Object Text.UTF8Encoding $false))
+[IO.File]::WriteAllText($readme, (Set-Banner $text), (New-Object Text.UTF8Encoding $false))
 
 Get-ChildItem $out | Select-Object Name, Length

@@ -1,0 +1,9 @@
+[
+  { "name": "newyear", "from": "12-31", "to": "01-02" },
+  { "name": "valentine", "from": "02-12", "to": "02-14", "rise": true },
+  { "name": "easter", "easter": [-7, 1] },
+  { "name": "april", "from": "04-01", "to": "04-01", "rise": true },
+  { "name": "belgium", "from": "07-20", "to": "07-21" },
+  { "name": "halloween", "from": "10-20", "to": "11-01" },
+  { "name": "christmas", "from": "12-01", "to": "12-30" }
+]

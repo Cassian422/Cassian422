@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="48" viewBox="0 0 210 48" shape-rendering="crispEdges">
+<style>
+.k1{animation:k1 1.8s step-end infinite}@keyframes k1{0%{fill:tomato}66%{fill:#6b2418}}
+.k2{animation:k2 1.8s -.6s step-end infinite}@keyframes k2{0%{fill:gold}66%{fill:#6b5a00}}
+.k3{animation:k3 1.8s -1.2s step-end infinite}@keyframes k3{0%{fill:deepskyblue}66%{fill:#0a4a63}}
+.k1{fill:tomato}.k2{fill:gold}.k3{fill:deepskyblue}
+.k4{fill:gold;animation:k4 1.4s step-end infinite}@keyframes k4{0%{fill:gold}30%{fill:#ffef9e}45%{fill:gold}70%{fill:khaki}80%{fill:#ffef9e}}
+.tw{fill:#d0d0d0;animation:tw 3s step-end infinite}@keyframes tw{0%{fill:#d0d0d0}66%{fill:#555}}
+.fa{animation:fa .5s step-end infinite}@keyframes fa{0%{opacity:1}50%{opacity:0}}
+.fb{opacity:0;animation:fb .5s step-end infinite}@keyframes fb{0%{opacity:0}50%{opacity:1}}
+.bob{animation:bob .5s step-end infinite}@keyframes bob{0%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.float{animation:float 3s ease-in-out infinite alternate}@keyframes float{0%{transform:translateY(-5px)}100%{transform:translateY(6px)}}
+.hop{animation:hop .7s infinite}@keyframes hop{0%,100%{transform:translateY(0);animation-timing-function:cubic-bezier(.33,.67,.67,1)}50%{transform:translateY(-14px);animation-timing-function:cubic-bezier(.33,0,.67,.33)}}
+.walk{animation:walk 40s linear infinite}@keyframes walk{to{transform:translateX(840px)}}
+.up{opacity:0;animation:up 5s var(--d) linear infinite}@keyframes up{0%{opacity:1;transform:translateY(130px)}16%{opacity:1;transform:translateY(0)}16.1%,100%{opacity:0}}
+.f0{opacity:0;animation:f0 5s var(--d) step-end infinite}@keyframes f0{0%{opacity:0}16%{opacity:1}28%{opacity:0}}
+.f1{opacity:0;animation:f1 5s var(--d) step-end infinite}@keyframes f1{0%{opacity:0}20%{opacity:1}33%{opacity:0}}
+.f2{opacity:0;animation:f2 5s var(--d) step-end infinite}@keyframes f2{0%{opacity:0}24%{opacity:1}38%{opacity:0}}
+.f3{opacity:0;animation:f3 5s var(--d) step-end infinite}@keyframes f3{0%{opacity:0}28%{opacity:1}43%{opacity:0}}
+.f4{opacity:0;animation:f4 5s var(--d) step-end infinite}@keyframes f4{0%{opacity:0}32%{opacity:1}48%{opacity:0}}
+.f5{opacity:0;animation:f5 5s var(--d) step-end infinite}@keyframes f5{0%{opacity:0}36%{opacity:1}53%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><g class="float"><path fill="deepskyblue" d="M189 4h3v3h-3zM183 4h3v3h-3zM186 7h3v3h-3zM186 10h3v3h-3z"/><path fill="royalblue" d="M171 13h27v3h-27zM141 13h3v3h-3zM132 13h3v3h-3zM165 16h39v3h-39zM132 16h12v3h-12zM159 19h48v3h-48zM135 19h6v3h-6zM201 22h9v3h-9zM153 22h45v3h-45zM135 22h9v3h-9zM138 25h72v3h-72zM141 28h57v3h-57zM147 31h33v3h-33zM156 34h15v3h-15zM177 37h6v3h-6zM174 40h9v3h-9z"/><path fill="#121212" d="M198 22h3v3h-3z"/><path fill="white" d="M198 28h12v3h-12zM204 31h3v3h-3zM198 31h3v3h-3zM192 31h3v3h-3zM186 31h3v3h-3zM180 31h3v3h-3zM201 34h3v3h-3zM195 34h3v3h-3zM189 34h3v3h-3zM183 34h3v3h-3zM171 34h9v3h-9zM183 37h15v3h-15zM171 37h6v3h-6z"/><path fill="#b9cede" d="M201 31h3v3h-3zM195 31h3v3h-3zM189 31h3v3h-3zM183 31h3v3h-3zM198 34h3v3h-3zM192 34h3v3h-3zM186 34h3v3h-3zM180 34h3v3h-3z"/><path fill="orange" d="M87 14h6v3h-6zM66 17h3v3h-3zM81 17h18v3h-18zM66 20h6v3h-6zM78 20h6v3h-6zM90 20h12v3h-12zM66 23h18v3h-18zM90 23h9v3h-9zM102 23h6v3h-6zM69 26h15v3h-15zM90 26h21v3h-21zM66 29h18v3h-18zM90 29h12v3h-12zM105 29h3v3h-3zM66 32h6v3h-6zM78 32h6v3h-6zM90 32h12v3h-12zM66 35h3v3h-3z"/><path fill="white" d="M84 20h6v3h-6zM84 23h6v3h-6zM84 26h6v3h-6zM84 29h6v3h-6zM84 32h6v3h-6z"/><path fill="#121212" d="M99 23h3v3h-3z"/><path fill="#c76a00" d="M102 29h3v3h-3zM81 35h18v3h-18zM87 38h6v3h-6z"/><path fill="gold" d="M29 6h6v3h-6zM8 9h3v3h-3zM23 9h18v3h-18zM8 12h6v3h-6zM20 12h6v3h-6zM32 12h12v3h-12zM8 15h18v3h-18zM32 15h9v3h-9zM44 15h6v3h-6zM11 18h15v3h-15zM32 18h21v3h-21zM8 21h18v3h-18zM32 21h12v3h-12zM47 21h3v3h-3zM8 24h6v3h-6zM20 24h6v3h-6zM32 24h12v3h-12zM8 27h3v3h-3z"/><path fill="white" d="M26 12h6v3h-6zM26 15h6v3h-6zM26 18h6v3h-6zM26 21h6v3h-6zM26 24h6v3h-6z"/><path fill="#121212" d="M41 15h3v3h-3z"/><path fill="#c99700" d="M44 21h3v3h-3zM23 27h18v3h-18zM29 30h6v3h-6z"/></g></svg>

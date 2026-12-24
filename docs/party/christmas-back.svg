@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="290" viewBox="0 0 840 290" shape-rendering="crispEdges">
+<style>
+.k1{animation:k1 1.8s step-end infinite}@keyframes k1{0%{fill:tomato}66%{fill:#6b2418}}
+.k2{animation:k2 1.8s -.6s step-end infinite}@keyframes k2{0%{fill:gold}66%{fill:#6b5a00}}
+.k3{animation:k3 1.8s -1.2s step-end infinite}@keyframes k3{0%{fill:deepskyblue}66%{fill:#0a4a63}}
+.k1{fill:tomato}.k2{fill:gold}.k3{fill:deepskyblue}
+.k4{fill:gold;animation:k4 1.4s step-end infinite}@keyframes k4{0%{fill:gold}30%{fill:#ffef9e}45%{fill:gold}70%{fill:khaki}80%{fill:#ffef9e}}
+.tw{fill:#d0d0d0;animation:tw 3s step-end infinite}@keyframes tw{0%{fill:#d0d0d0}66%{fill:#555}}
+.fa{animation:fa .5s step-end infinite}@keyframes fa{0%{opacity:1}50%{opacity:0}}
+.fb{opacity:0;animation:fb .5s step-end infinite}@keyframes fb{0%{opacity:0}50%{opacity:1}}
+.bob{animation:bob .5s step-end infinite}@keyframes bob{0%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.float{animation:float 3s ease-in-out infinite alternate}@keyframes float{0%{transform:translateY(-5px)}100%{transform:translateY(6px)}}
+.hop{animation:hop .7s infinite}@keyframes hop{0%,100%{transform:translateY(0);animation-timing-function:cubic-bezier(.33,.67,.67,1)}50%{transform:translateY(-14px);animation-timing-function:cubic-bezier(.33,0,.67,.33)}}
+.walk{animation:walk 40s linear infinite}@keyframes walk{to{transform:translateX(840px)}}
+.up{opacity:0;animation:up 5s var(--d) linear infinite}@keyframes up{0%{opacity:1;transform:translateY(130px)}16%{opacity:1;transform:translateY(0)}16.1%,100%{opacity:0}}
+.f0{opacity:0;animation:f0 5s var(--d) step-end infinite}@keyframes f0{0%{opacity:0}16%{opacity:1}28%{opacity:0}}
+.f1{opacity:0;animation:f1 5s var(--d) step-end infinite}@keyframes f1{0%{opacity:0}20%{opacity:1}33%{opacity:0}}
+.f2{opacity:0;animation:f2 5s var(--d) step-end infinite}@keyframes f2{0%{opacity:0}24%{opacity:1}38%{opacity:0}}
+.f3{opacity:0;animation:f3 5s var(--d) step-end infinite}@keyframes f3{0%{opacity:0}28%{opacity:1}43%{opacity:0}}
+.f4{opacity:0;animation:f4 5s var(--d) step-end infinite}@keyframes f4{0%{opacity:0}32%{opacity:1}48%{opacity:0}}
+.f5{opacity:0;animation:f5 5s var(--d) step-end infinite}@keyframes f5{0%{opacity:0}36%{opacity:1}53%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><path class="tw" style="animation-delay:-0s" d="M246 135h3v3h-3zM210 177h3v3h-3zM582 27h3v3h-3zM636 99h3v3h-3zM834 96h3v3h-3zM246 63h3v3h-3zM432 90h3v3h-3zM699 123h3v3h-3zM369 123h3v3h-3zM666 138h3v3h-3zM558 138h3v3h-3zM255 126h3v3h-3zM837 39h3v3h-3zM495 114h3v3h-3zM618 60h3v3h-3zM582 141h3v3h-3zM819 183h3v3h-3zM135 63h3v3h-3zM360 42h3v3h-3zM3 129h3v3h-3z"/><path class="tw" style="animation-delay:-1s" d="M726 54h3v3h-3zM291 84h3v3h-3zM66 168h3v3h-3zM180 117h3v3h-3zM429 111h3v3h-3zM420 33h3v3h-3zM717 129h3v3h-3zM408 93h3v3h-3zM636 33h3v3h-3zM165 150h3v3h-3zM480 159h3v3h-3zM285 54h3v3h-3zM561 129h3v3h-3zM81 24h3v3h-3zM372 87h3v3h-3zM183 144h3v3h-3zM441 60h3v3h-3zM192 33h3v3h-3zM807 72h3v3h-3zM501 153h3v3h-3z"/><path class="tw" style="animation-delay:-2s" d="M468 51h3v3h-3zM420 153h3v3h-3zM102 162h3v3h-3zM417 36h3v3h-3zM315 102h3v3h-3zM579 168h3v3h-3zM678 111h3v3h-3zM300 105h3v3h-3zM672 39h3v3h-3zM171 39h3v3h-3zM69 63h3v3h-3zM324 135h3v3h-3zM627 165h3v3h-3zM87 144h3v3h-3zM225 180h3v3h-3zM834 39h3v3h-3zM108 141h3v3h-3zM60 135h3v3h-3zM159 126h3v3h-3zM93 162h3v3h-3z"/></svg>

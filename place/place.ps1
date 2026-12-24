@@ -9,6 +9,7 @@ param(
     [string]$TestFile = ''   # JSON list of issues: nothing is pushed or closed
 )
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'holiday.ps1')
 $root = Split-Path $PSScriptRoot
 $csv = Join-Path $PSScriptRoot 'pixels.csv'
 $utf8 = New-Object Text.UTF8Encoding $false
@@ -110,7 +111,13 @@ $assets = Join-Path $root 'assets'
 Get-ChildItem $assets -Filter 'wall.*.svg' | Remove-Item
 [IO.File]::WriteAllText((Join-Path $assets "wall.$hash.svg"), $svg, $utf8)
 $readme = Join-Path $root 'README.md'
-[IO.File]::WriteAllText($readme, ([IO.File]::ReadAllText($readme) -replace 'assets/wall\.\w+\.svg', "assets/wall.$hash.svg"), $utf8)
+[IO.File]::WriteAllText($readme, (Set-Banner ([IO.File]::ReadAllText($readme) -replace 'assets/wall\.\w+\.svg', "assets/wall.$hash.svg")), $utf8)
+
+# One copy of the wall a month, to go back if someone ruins it
+if ($env:GITHUB_ACTIONS) {
+    $saved = Join-Path $PSScriptRoot "history/$((Get-Today).ToString('yyyy-MM')).csv"
+    if (-not (Test-Path $saved)) { New-Item -ItemType Directory -Force (Split-Path $saved) | Out-Null; Copy-Item $csv $saved }
+}
 
 if ($TestFile) { $replies | ForEach-Object { "#$($_[0]) $($_[1])" }; return }
 if (-not $env:GITHUB_ACTIONS) { return }

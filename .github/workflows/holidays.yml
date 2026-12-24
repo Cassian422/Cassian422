@@ -1,0 +1,29 @@
+name: Holidays
+
+# Puts up the banner of the day just after midnight in Belgium. The second time is there in case GitHub skips the first.
+on:
+  schedule:
+    - cron: '7 0,6 * * *'
+      timezone: Europe/Brussels
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: pixel-wall
+
+jobs:
+  decorate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./place/place.ps1 -Do issues
