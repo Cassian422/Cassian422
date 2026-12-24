@@ -23,4 +23,4 @@ Click the aquarium to add your fish.
 
 Click the wall to place a pixel.
 
-<a href="https://cassian422.github.io/Cassian422/"><img src="assets/wall.26463823.svg" title="Place a pixel" alt="Pixel wall: click to place a pixel" width="840"></a>
+<a href="https://cassian422.github.io/Cassian422/"><img src="assets/wall.629048bc.svg" title="Place a pixel" alt="Pixel wall: click to place a pixel" width="840"></a>
