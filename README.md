@@ -13,6 +13,12 @@
 <a href="https://github.com/Cassian422/reply-token-count"><img src="assets/count.f9a8810b.svg" alt="reply-token-count: how many tokens Claude wrote, on the line that closes each reply" width="416"></a>
 <a href="https://github.com/Cassian422/My-Old-Gorilla-tag-s-MOD"><img src="assets/monkey.032565c0.svg" alt="My-Old-Gorilla-tag-s-MOD: the mods I used to play with" width="416"></a>
 
+### Aquarium
+
+Click the aquarium to add your fish.
+
+<a href="https://github.com/Cassian422/Cassian422/issues/new?title=Fish&body=Click%20the%20green%20Create%20button%2C%20there%20is%20nothing%20to%20fill%20in."><img src="https://raw.githubusercontent.com/Cassian422/Cassian422/banner/aquarium.svg" alt="Aquarium: click to add your fish" width="840"></a>
+
 ### Pixel wall
 
 Click the wall to place a pixel.

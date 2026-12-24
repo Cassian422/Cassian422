@@ -1,4 +1,4 @@
-# Fills the aquarium. One fish for each person who follows Cassian422, starred a project, placed a pixel or asked for a fish.
+# Fills the aquarium. One fish for each person who follows Cassian422, starred this repository, placed a pixel or asked for a fish.
 # (GitHub tells nobody who looks at a profile, so those who only look have no fish.)
 #   fish.ps1 -Out folder                    writes aquarium.svg
 #   fish.ps1 -Out folder -Names a,b,c       same with made-up people, GitHub is not asked
@@ -30,24 +30,9 @@ function Get-People {
     $found = @($owner)
     $found += gh api "users/$owner/followers" --paginate --jq '.[].login'
     if ($LASTEXITCODE -ne 0) { throw 'Could not read the followers' }
-    $repos = gh api "users/$owner/repos?type=owner" --paginate --jq '.[]|select(.stargazers_count>0 and (.fork|not))|.name'
-    if ($LASTEXITCODE -ne 0) { throw 'Could not read the projects' }
-    # The robot's key only opens this repository. The stars of the others are public, so they are read without a key
-    try {
-        foreach ($r in $repos) {
-            for ($page = 1; $page -le 5; $page++) {
-                $list = @(Invoke-RestMethod "https://api.github.com/repos/$owner/$r/stargazers?per_page=100&page=$page" -TimeoutSec 15 | ForEach-Object { $_ })
-                $found += $list | Where-Object { $_.type -eq 'User' } | ForEach-Object { $_.login }
-                if ($list.Count -lt 100) { break }
-            }
-        }
-    }
-    catch {
-        # Too many questions from the same address: keep the people who are already in the water
-        Write-Host "Stars not read: $($_.Exception.Message)"
-        $before = [string](Invoke-WebRequest "https://raw.githubusercontent.com/$owner/$owner/banner/aquarium.svg" -UseBasicParsing -SkipHttpErrorCheck).Content
-        $found += [regex]::Matches($before, '<text y="\d+">([A-Za-z0-9-]+)</text>') | ForEach-Object { $_.Groups[1].Value }
-    }
+    # Only the stars of this repository: the robot's key does not open the others
+    $found += gh api "repos/$owner/$owner/stargazers" --paginate --jq '.[].login'
+    if ($LASTEXITCODE -ne 0) { throw 'Could not read the stars' }
     # Pixels and fish are both asked for with an issue
     $asked = gh api "repos/$owner/$owner/issues?state=all&per_page=100" --paginate --jq '.[]|select(.pull_request|not)|[.user.type,.user.login,.title]|@tsv'
     if ($LASTEXITCODE -ne 0) { throw 'Could not read the issues' }
