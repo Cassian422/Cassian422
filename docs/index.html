@@ -51,8 +51,8 @@ const COLORS = {
 };
 const $ = id => document.getElementById(id);
 const canvas = $('wall'), ctx = canvas.getContext('2d'), pop = $('pop');
-let pixels = new Map(), cell = 20, axis = 22, hover = null, picked = null, color = null, waiting = null, lastLoad = 0, known = 0;
-const fresh = new Map();
+let pixels = new Map(), cell = 20, axis = 22, hover = null, picked = null, color = null, lastLoad = 0, lastApi = 0, apiLeft = 60, seen = null;
+const fresh = new Map(), mine = new Map();
 
 const key = p => p.x + ',' + p.y;
 const nameOf = p => String.fromCharCode(64 + p.y) + p.x;
@@ -83,12 +83,12 @@ function draw() {
   for (let i = 1; i <= COLS; i++) { ctx.fillStyle = mark && mark.x === i ? '#f2f2f2' : '#808080'; ctx.fillText(i, axis + (i - .5) * cell, axis / 2); }
   for (let i = 1; i <= ROWS; i++) { ctx.fillStyle = mark && mark.y === i ? '#f2f2f2' : '#808080'; ctx.fillText(String.fromCharCode(64 + i), axis / 2, axis + (i - .5) * cell); }
   for (const p of pixels.values()) if (COLORS[p.color]) square(p, COLORS[p.color]);
-  if (waiting) square(waiting, COLORS[waiting.color] || '#121212');
+  for (const p of mine.values()) square(p, COLORS[p.color] || '#121212');
   if (picked && color) square(picked, COLORS[color] || '#121212');
   if (Date.now() % 500 < 250) for (const k of fresh.keys()) if (pixels.has(k)) ring(pixels.get(k), 'white');
   const last = [...pixels.values()].filter(p => COLORS[p.color]).reduce((a, p) => !a || p.at >= a.at ? p : a, null);
   if (last && (calm || Date.now() % 1000 < 500)) ring(last, 'white');
-  if (waiting) ring(waiting, 'deepskyblue');
+  for (const p of mine.values()) ring(p, 'deepskyblue');
   if (mark) ring(mark, 'white');
 }
 
@@ -140,7 +140,7 @@ function place(name) {
   const p = { ...picked, color: name, since: Date.now() };
   const q = new URLSearchParams({ title: `Pixel ${nameOf(p)} ${p.color}`, body: 'Click the green Create button, there is nothing to fill in.' });
   open(`https://github.com/${REPO}/issues/new?${q}`, '_blank', 'noopener');
-  waiting = p; pick(null);
+  mine.set(key(p), p); keep(); pick(null);
   $('status').textContent = `Click Create on GitHub, and ${nameOf(p)} will change here in about a minute.`;
 }
 
@@ -160,36 +160,56 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && picked) { pick(null
 addEventListener('pointerdown', e => { if (picked && !pop.contains(e.target) && e.target !== canvas) pick(null); });
 addEventListener('resize', layout);
 addEventListener('scroll', movePop, true);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastLoad > 8000) load(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastLoad > 3000) load(); });
+
+// Three copies of the wall. The one next to this page is a minute old at most; GitHub's API is instant but only answers 60 times an hour
+const COPIES = {
+  page: ['pixels.csv'],
+  raw: [`https://raw.githubusercontent.com/${REPO}/main/place/pixels.csv`],
+  api: [`https://api.github.com/repos/${REPO}/contents/place/pixels.csv`, { Accept: 'application/vnd.github.raw+json' }]
+};
+async function read(name) {
+  try {
+    const [url, headers] = COPIES[name], r = await fetch(url, { headers, cache: 'no-store' });
+    if (name === 'api') { lastApi = Date.now(); apiLeft = +(r.headers.get('x-ratelimit-remaining') ?? apiLeft); }
+    if (!r.ok) return null;
+    const lines = (await r.text()).split('\n');
+    return { stamp: lines[0].trim().split(',')[5] || '', lines: lines.slice(1) };
+  } catch { return null; }
+}
 
 async function load() {
   lastLoad = Date.now();
-  try {
-    let r = await fetch(`https://api.github.com/repos/${REPO}/contents/place/pixels.csv`, { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }).catch(() => null);
-    const backup = !r || !r.ok;
-    if (backup) r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/place/pixels.csv`, { cache: 'no-store' });
-    if (!r.ok) throw new Error(r.status);
+  const names = ['page', 'raw'];
+  if (apiLeft > 5 && (seen === null || mine.size && Date.now() - lastApi > 30000)) names.push('api');
+  const copies = (await Promise.all(names.map(read))).filter(Boolean);
+  if (!copies.length) { if (seen === null) $('status').textContent = 'The wall could not be loaded. Try again in a few minutes.'; return; }
+  const best = copies.reduce((a, b) => b.stamp > a.stamp ? b : a);
+  if (seen === null || best.stamp > seen) {
     const next = new Map();
-    let newest = 0;
-    for (const line of (await r.text()).split('\n').slice(1)) {
+    for (const line of best.lines) {
       const [x, y, c, by, when] = line.split(',');
       if (!(x >= 1 && x <= COLS && y >= 1 && y <= ROWS && c in COLORS)) continue;
       const p = { x: +x, y: +y, color: c, by, at: Date.parse(when) };
-      next.set(key(p), p); newest = Math.max(newest, p.at);
+      next.set(key(p), p);
     }
-    // The backup copy can be 5 minutes old: never go back in time
-    if (backup && newest < known) return;
-    if (known) for (const [k, p] of next) { const old = pixels.get(k); if (!old || old.at !== p.at) fresh.set(k, Date.now() + 3000); }
-    known = newest; pixels = next;
-    if (waiting) {
-      const now = pixels.get(key(waiting));
-      if (now && now.color === waiting.color && now.at > waiting.since - 60000) { $('status').textContent = `${nameOf(waiting)} is on the wall.`; waiting = null; }
-    }
-    draw();
-    if (fresh.size) flash();
-  } catch { if (!known) $('status').textContent = 'The wall could not be loaded. Try again in a few minutes.'; }
+    if (seen !== null) for (const [k, p] of next) { const old = pixels.get(k); if ((!old || old.at !== p.at) && !mine.has(k)) fresh.set(k, Date.now() + 3000); }
+    seen = best.stamp; pixels = next;
+  }
+  for (const [k, p] of mine) {
+    const now = pixels.get(k);
+    if (now && now.color === p.color && now.at > p.since - 60000) { mine.delete(k); $('status').textContent = `${nameOf(p)} is on the wall.`; }
+  }
+  keep(); draw();
+  if (fresh.size) flash();
 }
 
+// The pixels you just asked for show at once. They go away after 5 minutes if Create was never clicked
+function keep() {
+  for (const [k, p] of mine) if (Date.now() - p.since > 3e5) mine.delete(k);
+  try { localStorage.setItem('mine', JSON.stringify([...mine.values()])); } catch { }
+}
+try { for (const p of JSON.parse(localStorage.getItem('mine')) || []) if (p.color in COLORS) mine.set(key(p), p); } catch { }
 // Pixels that just arrived blink for 3 seconds
 function flash() {
   for (const [k, end] of fresh) if (end < Date.now()) fresh.delete(k);
@@ -197,11 +217,8 @@ function flash() {
   if (fresh.size) setTimeout(flash, 250);
 }
 
-// GitHub allows 60 requests an hour per visitor: every 70 s, every 25 s while a pixel is on its way
 setInterval(() => {
-  if (document.hidden) return;
-  if (waiting && Date.now() - waiting.since > 3e5) waiting = null;
-  if (Date.now() - lastLoad > (waiting ? 25000 : 70000)) load();
+  if (!document.hidden && Date.now() - lastLoad > (mine.size ? 8000 : 15000)) load();
 }, 1000);
 
 // The last pixel blinks

@@ -72,9 +72,13 @@ if ($Do -eq 'remove') {
     foreach ($key in @($wall.Keys)) { if ($wall[$key].by -eq $Who) { $wall.Remove($key) } }
 }
 
-$text = "x,y,color,by,at`n"
+# The first line ends with the time of the last change: the page keeps the newest copy it finds
+$text = ''
 foreach ($p in $wall.Values) { $text += "$($p.x),$($p.y),$($p.color),$($p.by),$($p.at)`n" }
-[IO.File]::WriteAllText($csv, $text, $utf8)
+$first, $rest = if (Test-Path $csv) { [IO.File]::ReadAllText($csv) -split "`n", 2 } else { '', '' }
+if ($rest -cne $text -or $first -notmatch '^x,y,color,by,at,\d') { $first = "x,y,color,by,at,$(Get-Now)" }
+[IO.File]::WriteAllText($csv, "$first`n$text", $utf8)
+[IO.File]::WriteAllText((Join-Path $root 'docs/pixels.csv'), "$first`n$text", $utf8)
 
 # ---------------------------------------------------------------- drawing
 $left = 28; $top = 26; $size = 20
@@ -126,7 +130,7 @@ if (-not $env:GITHUB_ACTIONS) { return }
 Set-Location $root
 git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-git add -A place assets README.md
+git add -A place assets docs README.md
 git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) {
     git commit -q -m 'Update the pixel wall'
